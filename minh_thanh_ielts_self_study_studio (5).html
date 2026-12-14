@@ -1,0 +1,2562 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minh Thanh - IELTS Self-Study Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Nunito:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --font-main: 'Be Vietnam Pro', sans-serif;
+      --bg-app: #fff6f8;
+      --bg-surface: #ffffff;
+      --bg-subtle: #ffeaf0;
+      --bg-input: #fff9fb;
+      --text-main: #3b2831;
+      --text-muted: #7e626d;
+      --border-soft: #f7d6e0;
+      --accent: #ec7fa9;
+      --accent-strong: #d95b8d;
+      --accent-soft: #ffdce8;
+      --accent-text: #ffffff;
+      --shadow-soft: 0 8px 24px -6px rgba(236, 127, 169, 0.16);
+      --badge-easy-bg: #dcfce7;
+      --badge-easy-text: #166534;
+      --badge-med-bg: #fef3c7;
+      --badge-med-text: #92400e;
+      --badge-hard-bg: #fee2e2;
+      --badge-hard-text: #991b1b;
+    }
+
+    /* Mood Themes - Light */
+    [data-theme="pink"] {
+      --bg-app: #fff5f8; --bg-surface: #ffffff; --bg-subtle: #ffe8ef; --bg-input: #fffafc;
+      --text-main: #3b2831; --text-muted: #7c5f6b; --border-soft: #f6d2de;
+      --accent: #e879a6; --accent-strong: #d45689; --accent-soft: #ffd9e7; --accent-text: #ffffff;
+      --shadow-soft: 0 8px 24px -6px rgba(232, 121, 166, 0.18);
+    }
+    [data-theme="green"] {
+      --bg-app: #f3faf6; --bg-surface: #ffffff; --bg-subtle: #e3f5eb; --bg-input: #f8fcfa;
+      --text-main: #22382c; --text-muted: #567463; --border-soft: #cce8d8;
+      --accent: #5eb88a; --accent-strong: #419b6d; --accent-soft: #d5f2e3; --accent-text: #ffffff;
+      --shadow-soft: 0 8px 24px -6px rgba(94, 184, 138, 0.16);
+    }
+    [data-theme="blue"] {
+      --bg-app: #f3f8ff; --bg-surface: #ffffff; --bg-subtle: #e4effe; --bg-input: #f8fbff;
+      --text-main: #223047; --text-muted: #596c87; --border-soft: #cfe0fa;
+      --accent: #6da5f2; --accent-strong: #4a86db; --accent-soft: #dbeafe; --accent-text: #ffffff;
+      --shadow-soft: 0 8px 24px -6px rgba(109, 165, 242, 0.18);
+    }
+    [data-theme="yellow"] {
+      --bg-app: #fffcf0; --bg-surface: #ffffff; --bg-subtle: #fef5d4; --bg-input: #fffef7;
+      --text-main: #3f361e; --text-muted: #7d704a; --border-soft: #f3e2aa;
+      --accent: #eab338; --accent-strong: #ca9216; --accent-soft: #fef0be; --accent-text: #3f361e;
+      --shadow-soft: 0 8px 24px -6px rgba(234, 179, 56, 0.18);
+    }
+    [data-theme="orange"] {
+      --bg-app: #fff7f2; --bg-surface: #ffffff; --bg-subtle: #ffeadc; --bg-input: #fffaf7;
+      --text-main: #432b20; --text-muted: #846050; --border-soft: #fad4be;
+      --accent: #f28f5e; --accent-strong: #dc6f3b; --accent-soft: #ffe0ce; --accent-text: #ffffff;
+      --shadow-soft: 0 8px 24px -6px rgba(242, 143, 94, 0.18);
+    }
+    [data-theme="purple"] {
+      --bg-app: #f8f5ff; --bg-surface: #ffffff; --bg-subtle: #ede6fe; --bg-input: #fbf9ff;
+      --text-main: #302545; --text-muted: #6b5b87; --border-soft: #dfd2fb;
+      --accent: #9f80ec; --accent-strong: #815dd9; --accent-soft: #e7ddfe; --accent-text: #ffffff;
+      --shadow-soft: 0 8px 24px -6px rgba(159, 128, 236, 0.18);
+    }
+    [data-theme="brown"] {
+      --bg-app: #faf6f2; --bg-surface: #ffffff; --bg-subtle: #f1e7dd; --bg-input: #fcf9f6;
+      --text-main: #3e2e24; --text-muted: #7b6455; --border-soft: #e4d2c1;
+      --accent: #b08565; --accent-strong: #926748; --accent-soft: #ebd9c8; --accent-text: #ffffff;
+      --shadow-soft: 0 8px 24px -6px rgba(176, 133, 101, 0.18);
+    }
+
+    /* Dark Mode Overrides */
+    [data-mode="dark"] {
+      --bg-app: #18141a;
+      --bg-surface: #231d25;
+      --bg-subtle: #2e2631;
+      --bg-input: #1d1820;
+      --text-main: #f4ecf2;
+      --text-muted: #b5a3b0;
+      --border-soft: #3d3140;
+      --shadow-soft: 0 10px 28px -6px rgba(0, 0, 0, 0.45);
+      --badge-easy-bg: #143d27;
+      --badge-easy-text: #86efac;
+      --badge-med-bg: #453011;
+      --badge-med-text: #fcd34d;
+      --badge-hard-bg: #47181d;
+      --badge-hard-text: #fca5a5;
+    }
+    [data-mode="dark"][data-theme="pink"] { --accent: #ec7fa9; --accent-strong: #f497bb; --accent-soft: #432433; --accent-text: #1c1217; }
+    [data-mode="dark"][data-theme="green"] { --bg-app: #121a16; --bg-surface: #1a2620; --bg-subtle: #23332b; --bg-input: #151f1a; --border-soft: #2e4439; --accent: #68c595; --accent-strong: #84d6ab; --accent-soft: #1f3c2d; --accent-text: #0f1c15; }
+    [data-mode="dark"][data-theme="blue"] { --bg-app: #121721; --bg-surface: #1a2230; --bg-subtle: #222d3f; --bg-input: #151c28; --border-soft: #2f3e57; --accent: #73aaf5; --accent-strong: #93bff8; --accent-soft: #1f314d; --accent-text: #0f1622; }
+    [data-mode="dark"][data-theme="yellow"] { --bg-app: #1b1811; --bg-surface: #262218; --bg-subtle: #332d1f; --bg-input: #1f1b13; --border-soft: #463d28; --accent: #ecc054; --accent-strong: #f4d078; --accent-soft: #3f341a; --accent-text: #1e190c; }
+    [data-mode="dark"][data-theme="orange"] { --bg-app: #1d1512; --bg-surface: #281e1a; --bg-subtle: #362822; --bg-input: #211815; --border-soft: #4a362d; --accent: #f39a6d; --accent-strong: #f7b18e; --accent-soft: #44291e; --accent-text: #1f130d; }
+    [data-mode="dark"][data-theme="purple"] { --bg-app: #171421; --bg-surface: #211c2e; --bg-subtle: #2b253d; --bg-input: #1a1626; --border-soft: #3c3354; --accent: #ab8ff0; --accent-strong: #c0aaf5; --accent-soft: #31264d; --accent-text: #151021; }
+    [data-mode="dark"][data-theme="brown"] { --bg-app: #191512; --bg-surface: #241e19; --bg-subtle: #302821; --bg-input: #1d1814; --border-soft: #43372d; --accent: #c39877; --accent-strong: #d4b094; --accent-soft: #3c2d22; --accent-text: #1a130e; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      font-size: 14.5px;
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      margin: 0;
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      border-radius: 18px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .subtle-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+    }
+
+    .input-field {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      font-family: var(--font-main);
+    }
+
+    .input-field:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      font-weight: 600;
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background-color 0.2s ease, opacity 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary:hover { background-color: var(--accent-strong); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-soft {
+      background-color: var(--accent-soft);
+      color: var(--text-main);
+      font-weight: 600;
+      border-radius: 12px;
+      padding: 7px 13px;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.2s ease, transform 0.12s ease;
+      cursor: pointer;
+      border: 1px solid var(--border-soft);
+    }
+    .btn-soft:hover { opacity: 0.88; }
+    .btn-soft:active { transform: scale(0.98); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-ghost:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .nav-tab {
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .nav-tab:hover { color: var(--text-main); background-color: var(--bg-subtle); }
+    .nav-tab.active {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.12);
+    }
+
+    .sub-tab {
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+    }
+    .sub-tab.active {
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      border-color: var(--border-soft);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .rich-editor {
+      min-height: 92px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      outline: none;
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--text-main);
+      overflow-y: auto;
+    }
+    .rich-editor:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .rich-editor:empty:before {
+      content: attr(data-placeholder);
+      color: var(--text-muted);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .badge-easy { background: var(--badge-easy-bg); color: var(--badge-easy-text); }
+    .badge-medium { background: var(--badge-med-bg); color: var(--badge-med-text); }
+    .badge-hard { background: var(--badge-hard-bg); color: var(--badge-hard-text); }
+
+    .mood-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .mood-dot:hover { transform: scale(1.12); }
+    .mood-dot.active { border-color: var(--text-main); transform: scale(1.12); }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-soft); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+  </style>
+</head>
+<body data-theme="pink" data-mode="light">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-surface) 86%, transparent); border-color: var(--border-soft);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center shadow-sm" style="background-color: var(--accent); color: var(--accent-text);">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">Minh Thanh</h1>
+          <p class="text-[11.5px] font-medium leading-none" style="color: var(--text-muted);">IELTS Self-Study Studio</p>
+        </div>
+      </div>
+
+      <!-- Main Section Tabs -->
+      <nav class="flex items-center gap-1.5 p-1 rounded-2xl" style="background-color: var(--bg-subtle);">
+        <button class="nav-tab active" data-main-tab="read" onclick="switchMainTab('read')">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>READ</span>
+        </button>
+        <button class="nav-tab" data-main-tab="write" onclick="switchMainTab('write')">
+          <i data-lucide="pen-tool" class="w-4 h-4"></i>
+          <span>WRITE</span>
+        </button>
+        <button class="nav-tab" data-main-tab="lisspeak" onclick="switchMainTab('lisspeak')">
+          <i data-lucide="headphones" class="w-4 h-4"></i>
+          <span>LIS &amp; SPEAK</span>
+        </button>
+      </nav>
+
+      <!-- Appearance & Data Controls -->
+      <div class="flex items-center gap-1.5 relative">
+        <!-- Font Selector -->
+        <select id="fontSelector" class="input-field !py-1.5 !px-2.5 !text-xs font-medium" title="Đổi phông chữ theo tâm trạng" onchange="changeFont(this.value)">
+          <option value="'Be Vietnam Pro', sans-serif">Be Vietnam Pro</option>
+          <option value="'Nunito', sans-serif">Nunito</option>
+          <option value="'Roboto', sans-serif">Roboto</option>
+          <option value="Arial, sans-serif">Arial</option>
+        </select>
+
+        <!-- Mood Color Button -->
+        <button id="moodBtn" class="btn-soft !py-1.5 !px-2.5 !text-xs" onclick="toggleMoodPopover()" title="Đổi màu pastel theo tâm trạng">
+          <span id="moodBtnDot" class="w-3.5 h-3.5 rounded-full inline-block border border-white/60" style="background-color: var(--accent);"></span>
+          <span class="hidden sm:inline">Màu tâm trạng</span>
+        </button>
+
+        <!-- Mood Popover -->
+        <div id="moodPopover" class="hidden absolute right-0 top-11 w-64 p-3.5 surface-card z-50">
+          <div class="text-xs font-bold mb-2.5 flex items-center justify-between">
+            <span>Chọn màu Pastel hôm nay</span>
+            <button onclick="toggleMoodPopover()" class="text-xs opacity-60 hover:opacity-100">✕</button>
+          </div>
+          <div class="grid grid-cols-4 gap-2.5 mb-2" id="moodDotsContainer">
+            <!-- Filled by JS -->
+          </div>
+          <p id="moodLabel" class="text-[11.5px] font-medium text-center pt-1.5 border-t" style="border-color: var(--border-soft); color: var(--text-muted);">Hồng Pastel</p>
+        </div>
+
+        <!-- Light/Dark Mode Toggle -->
+        <button id="modeToggleBtn" class="btn-ghost !p-2" onclick="toggleLightDark()" title="Đổi chế độ Sáng / Tối">
+          <i data-lucide="moon" id="modeIcon" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Settings / Backup Modal Trigger -->
+        <button class="btn-ghost !p-2" onclick="openModal('settingsModal')" title="Cài đặt AI &amp; Sao lưu dữ liệu">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5">
+
+    <!-- ==================== SECTION 1: READ ==================== -->
+    <section id="section-read" class="space-y-5">
+      <!-- Sub-navigation for READ -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex p-1 rounded-xl gap-1" style="background-color: var(--bg-subtle);">
+          <button class="sub-tab active" data-read-tab="analyze" onclick="switchReadSubTab('analyze')">Phân tích 2 Cột</button>
+          <button class="sub-tab" data-read-tab="review" onclick="switchReadSubTab('review')">Review Sâu Bài Đọc</button>
+          <button class="sub-tab" data-read-tab="tracker" onclick="switchReadSubTab('tracker')">Band Tracker &amp; Kho Bài</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button class="btn-soft" onclick="newReadingSession()">
+            <i data-lucide="plus" class="w-4 h-4"></i> Bài đọc mới
+          </button>
+          <button class="btn-primary" onclick="saveCurrentReading()">
+            <i data-lucide="save" class="w-4 h-4"></i> Lưu bài &amp; Ghi Band
+          </button>
+        </div>
+      </div>
+
+      <!-- READ TAB 1: 2-COLUMN ANALYSIS -->
+      <div id="read-tab-analyze" class="space-y-4">
+        <!-- Metadata & Paste Bar -->
+        <div class="surface-card p-4 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="lg:col-span-2">
+              <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Tên bài đọc / Nguồn (VD: Cam 18 Test 1 - Urban Farming)</label>
+              <input id="readTitleInput" type="text" class="input-field w-full" placeholder="Nhập tiêu đề bài Reading..." />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Band lúc làm bài</label>
+              <select id="readBandInput" class="input-field w-full">
+                <option value="5.0">Band 5.0</option>
+                <option value="5.5">Band 5.5</option>
+                <option value="6.0">Band 6.0</option>
+                <option value="6.5">Band 6.5</option>
+                <option value="7.0" selected>Band 7.0</option>
+                <option value="7.5">Band 7.5</option>
+                <option value="8.0">Band 8.0</option>
+                <option value="8.5">Band 8.5</option>
+                <option value="9.0">Band 9.0</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Ngày làm bài</label>
+              <input id="readDateInput" type="date" class="input-field w-full" />
+            </div>
+          </div>
+
+          <!-- Paste & Auto-Split Area -->
+          <details id="pasteCollapse" open class="subtle-box p-3">
+            <summary class="cursor-pointer text-xs font-bold flex items-center justify-between select-none">
+              <span class="flex items-center gap-1.5">
+                <i data-lucide="split" class="w-3.5 h-3.5"></i>
+                Dán bài đọc hoàn chỉnh vào đây để tự động chia từng đoạn (không bị nhầm đoạn)
+              </span>
+              <span class="text-[11px] font-medium" style="color: var(--text-muted);">Nhấn để thu gọn / mở</span>
+            </summary>
+            <div class="mt-2.5 space-y-2">
+              <textarea id="readRawPaste" rows="4" class="input-field w-full text-sm leading-relaxed" placeholder="Paste toàn bộ bài Reading tiếng Anh vào đây. Mỗi đoạn cách nhau bằng Enter (xuống dòng)..."></textarea>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs" style="color: var(--text-muted);">Mẹo: Hệ thống sẽ tự tách mỗi đoạn thành 1 cặp ô đối xứng (Trái: Bản Raw định dạng như Google Docs | Phải: Ý chính, Paraphrase &amp; Từ vựng).</span>
+                <div class="flex items-center gap-2">
+                  <button class="btn-soft !text-xs" onclick="loadSampleReading()">Dùng bài mẫu để thử</button>
+                  <button class="btn-primary !text-xs" onclick="splitReadingParagraphs()">
+                    <i data-lucide="columns-2" class="w-3.5 h-3.5"></i> Chia đoạn tự động
+                  </button>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Sticky Google Docs-like Formatting Toolbar for Raw Side -->
+        <div class="surface-card px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 sticky top-[62px] z-30">
+          <div class="flex items-center gap-1 flex-wrap">
+            <span class="text-xs font-bold mr-1.5" style="color: var(--text-muted);">Định dạng Bản Raw:</span>
+            <button class="btn-ghost !px-2.5 !py-1 font-bold" onmousedown="event.preventDefault(); execFormat('bold')" title="In đậm (Ctrl+B)">B</button>
+            <button class="btn-ghost !px-2.5 !py-1 italic" onmousedown="event.preventDefault(); execFormat('italic')" title="In nghiêng (Ctrl+I)">I</button>
+            <button class="btn-ghost !px-2.5 !py-1 underline" onmousedown="event.preventDefault(); execFormat('underline')" title="Gạch chân (Ctrl+U)">U</button>
+            <button class="btn-ghost !px-2 !py-1 text-xs" onmousedown="event.preventDefault(); execHighlight()" title="Tô sáng từ khóa">
+              <i data-lucide="highlighter" class="w-3.5 h-3.5"></i> Highlight
+            </button>
+            <button class="btn-ghost !px-2 !py-1 text-xs" onmousedown="event.preventDefault(); execFormat('removeFormat')" title="Xóa định dạng">
+              <i data-lucide="eraser" class="w-3.5 h-3.5"></i> Xóa định dạng
+            </button>
+          </div>
+          <div class="text-xs font-medium flex items-center gap-2" style="color: var(--text-muted);">
+            <span id="readParaCountBadge" class="px-2.5 py-0.5 rounded-full font-semibold" style="background-color: var(--accent-soft); color: var(--text-main);">0 đoạn</span>
+          </div>
+        </div>
+
+        <!-- 2-Column Paragraph Pairs Container -->
+        <div id="readParagraphsContainer" class="space-y-4">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- READ TAB 2: DEEP REVIEW -->
+      <div id="read-tab-review" class="hidden space-y-4">
+        <div class="surface-card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b pb-3.5" style="border-color: var(--border-soft);">
+            <div>
+              <h2 class="text-base font-bold flex items-center gap-2">
+                <i data-lucide="brain-circuit" class="w-5 h-5" style="color: var(--accent-strong);"></i>
+                Review Sâu Bài Đọc (Active Recall &amp; Critical Thinking)
+              </h2>
+              <p class="text-xs mt-0.5" style="color: var(--text-muted);">Hỏi sâu từng lớp: Bức tranh tổng thể, nhớ lại từng đoạn, thử thách paraphrase, từ vựng tự ghi &amp; bẫy IELTS.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="reviewPassageSelect" class="input-field !text-xs" onchange="startDeepReview(this.value)">
+                <option value="current">Bài đang mở hiện tại</option>
+              </select>
+              <button class="btn-primary !text-xs" onclick="startDeepReview(document.getElementById('reviewPassageSelect').value)">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Tạo bộ câu hỏi mới
+              </button>
+            </div>
+          </div>
+
+          <!-- Review Progress -->
+          <div id="reviewWorkspace" class="space-y-4">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- READ TAB 3: BAND TRACKER & ARCHIVE -->
+      <div id="read-tab-tracker" class="hidden space-y-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="surface-card p-4">
+            <p class="text-xs font-semibold" style="color: var(--text-muted);">Tổng số bài đã phân tích</p>
+            <p id="statReadCount" class="text-2xl font-bold mt-1">0</p>
+          </div>
+          <div class="surface-card p-4">
+            <p class="text-xs font-semibold" style="color: var(--text-muted);">Band trung bình</p>
+            <p id="statReadAvg" class="text-2xl font-bold mt-1">0.0</p>
+          </div>
+          <div class="surface-card p-4">
+            <p class="text-xs font-semibold" style="color: var(--text-muted);">Band cao nhất</p>
+            <p id="statReadMax" class="text-2xl font-bold mt-1">0.0</p>
+          </div>
+          <div class="surface-card p-4">
+            <p class="text-xs font-semibold" style="color: var(--text-muted);">Lọc theo năm</p>
+            <select id="readYearFilter" class="input-field w-full mt-1 !py-1 !text-xs" onchange="renderReadTracker()">
+              <option value="all">Tất cả các năm</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="surface-card p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold">Biểu đồ Band Reading theo Năm &amp; Tháng</h3>
+            <span class="text-xs" style="color: var(--text-muted);">Theo dõi tiến bộ qua từng tháng</span>
+          </div>
+          <div class="relative h-64">
+            <canvas id="readBandChart"></canvas>
+          </div>
+        </div>
+
+        <div class="surface-card p-4">
+          <h3 class="text-sm font-bold mb-3">Kho bài Reading đã lưu (theo Tháng/Năm)</h3>
+          <div id="readArchiveList" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: WRITE ==================== -->
+    <section id="section-write" class="hidden space-y-5">
+      <!-- Sub-navigation for WRITE -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex p-1 rounded-xl gap-1" style="background-color: var(--bg-subtle);">
+          <button class="sub-tab active" data-write-tab="library" onclick="switchWriteSubTab('library')">Series Topic &amp; Bộ lọc</button>
+          <button class="sub-tab" data-write-tab="outline" onclick="switchWriteSubTab('outline')">Bước 1: Viết Outline</button>
+          <button class="sub-tab" data-write-tab="essay" onclick="switchWriteSubTab('essay')">Bước 2: Viết Full Bài (2 Cột)</button>
+          <button class="sub-tab" data-write-tab="tracker" onclick="switchWriteSubTab('tracker')">Writing Tracker</button>
+        </div>
+
+        <button class="btn-primary" onclick="startNewWriting()">
+          <i data-lucide="plus" class="w-4 h-4"></i> Thêm đề Writing mới
+        </button>
+      </div>
+
+      <!-- WRITE TAB 1: SERIES & FILTER LIBRARY -->
+      <div id="write-tab-library" class="space-y-4">
+        <!-- Fast Filter Bar -->
+        <div class="surface-card p-4 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            <div class="lg:col-span-2 relative">
+              <input id="writeSearchInput" type="text" class="input-field w-full pl-9" placeholder="Tìm kiếm tên đề, nội dung..." oninput="renderWriteLibrary()" />
+              <i data-lucide="search" class="w-4 h-4 absolute left-3 top-2.5" style="color: var(--text-muted);"></i>
+            </div>
+            <select id="writeFilterTopic" class="input-field" onchange="renderWriteLibrary()">
+              <option value="all">Tất cả Topic</option>
+            </select>
+            <select id="writeFilterDifficulty" class="input-field" onchange="renderWriteLibrary()">
+              <option value="all">Tất cả Độ khó</option>
+              <option value="Easy">Dễ (&lt;10 phút)</option>
+              <option value="Medium">Medium (10-20 phút)</option>
+              <option value="Hard">Hard (&gt;20 phút)</option>
+            </select>
+            <select id="writeFilterStatus" class="input-field" onchange="renderWriteLibrary()">
+              <option value="all">Tất cả Trạng thái</option>
+              <option value="outline_done">Xong Outline (Chưa Full)</option>
+              <option value="full_done">Đã Full Bài</option>
+            </select>
+          </div>
+          <!-- Quick Topic Tag Pills -->
+          <div id="writeTopicPills" class="flex flex-wrap items-center gap-1.5 pt-1"></div>
+        </div>
+
+        <!-- Essays Grid -->
+        <div id="writeLibraryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- WRITE TAB 2: OUTLINE STAGE (2 COLUMNS) -->
+      <div id="write-tab-outline" class="hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Left Column: Meta, Topic Tag, Image Upload, Outline Timer & Auto Difficulty -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="surface-card p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold">Thông tin đề bài</h3>
+                <span id="outlineStatusBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full" style="background-color: var(--accent-soft);">Đang soạn Outline</span>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Loại bài</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <button id="btnTask1" class="btn-soft justify-center" onclick="setWriteTaskType('Task 1')">IELTS Task 1</button>
+                  <button id="btnTask2" class="btn-primary justify-center" onclick="setWriteTaskType('Task 2')">IELTS Task 2</button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Tên đề bài (Prompt)</label>
+                <textarea id="writePromptInput" rows="3" class="input-field w-full" placeholder="Nhập đề Writing vào đây..."></textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Tag Topic (chọn hoặc gõ tên topic mới)</label>
+                <div class="flex gap-2">
+                  <input id="writeTopicInput" list="topicDatalist" class="input-field w-full" placeholder="VD: Environment, Education, Line Graph..." />
+                  <datalist id="topicDatalist"></datalist>
+                </div>
+              </div>
+
+              <!-- Image Upload for Task 1 -->
+              <div>
+                <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Hình ảnh đính kèm (cho Task 1: Biểu đồ / Bản đồ)</label>
+                <div class="subtle-box p-3 text-center space-y-2">
+                  <input id="writeImageUpload" type="file" accept="image/*" class="hidden" onchange="handleWriteImageUpload(event)" />
+                  <button class="btn-soft !text-xs" onclick="document.getElementById('writeImageUpload').click()">
+                    <i data-lucide="image-plus" class="w-3.5 h-3.5"></i> Tải hình ảnh lên
+                  </button>
+                  <div id="writeImagePreviewWrap" class="hidden relative">
+                    <img id="writeImagePreview" src="" alt="Task 1 Chart" class="max-h-44 mx-auto rounded-lg border object-contain" style="border-color: var(--border-soft);" />
+                    <button class="mt-1.5 text-xs text-red-500 font-semibold hover:underline" onclick="clearWriteImage()">Xóa ảnh</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Outline Timer & Auto Difficulty -->
+            <div class="surface-card p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold flex items-center gap-1.5">
+                  <i data-lucide="timer" class="w-4 h-4" style="color: var(--accent-strong);"></i>
+                  Đồng hồ Outline &amp; Tự động Rate Độ Khó
+                </h3>
+                <span id="autoDiffBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full badge-easy">Dễ (&lt;10p)</span>
+              </div>
+
+              <div class="subtle-box p-3 flex items-center justify-between">
+                <div>
+                  <div id="outlineTimerDisplay" class="text-2xl font-bold tracking-wider">00:00</div>
+                  <div id="outlineTimeWindow" class="text-[11.5px]" style="color: var(--text-muted);">Chưa bắt đầu</div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button id="outlineTimerToggleBtn" class="btn-primary !text-xs" onclick="toggleTimer('outline')">
+                    <i data-lucide="play" class="w-3.5 h-3.5"></i> Bắt đầu
+                  </button>
+                  <button class="btn-soft !text-xs" onclick="resetTimer('outline')" title="Đặt lại">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+              <p class="text-[11.5px]" style="color: var(--text-muted);">
+                Quy tắc tự động: <b>&lt; 10 phút</b> = Dễ • <b>10–20 phút</b> = Medium • <b>&gt; 20 phút</b> = Hard.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column: Small Page for Writing Outline -->
+          <div class="lg:col-span-7">
+            <div class="surface-card p-5 h-full flex flex-col justify-between space-y-4">
+              <div class="space-y-3 flex-1 flex flex-col">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-sm font-bold flex items-center gap-1.5">
+                    <i data-lucide="file-text" class="w-4 h-4" style="color: var(--accent-strong);"></i>
+                    Trang viết Outline
+                  </h3>
+                  <span class="text-xs" style="color: var(--text-muted);">Gạch ý Intro, Overview / Thesis, Body 1, Body 2</span>
+                </div>
+                <textarea id="writeOutlineText" class="input-field w-full flex-1 min-h-[340px] leading-relaxed" placeholder="- Introduction / Paraphrase đề:&#10;- Thesis / Overview:&#10;- Body 1 (Main idea + Supporting + Example):&#10;- Body 2 (Main idea + Supporting + Example):&#10;- Conclusion:"></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t" style="border-color: var(--border-soft);">
+                <button class="btn-soft" onclick="saveOutlineOnly()">
+                  <i data-lucide="bookmark-check" class="w-4 h-4"></i> Xong Outline (Lưu lại)
+                </button>
+                <button class="btn-primary" onclick="goToFullEssayStage()">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i> Viết Full Bài
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WRITE TAB 3: FULL ESSAY STAGE (2 COLUMNS GOOGLE DOCS STYLE) -->
+      <div id="write-tab-essay" class="hidden space-y-4">
+        <!-- Top Prompt Reference & Format Toolbar -->
+        <div class="surface-card p-4 space-y-3">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1 flex-1 min-w-[240px]">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="essayTaskTag" class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background-color: var(--accent-soft);">Task 2</span>
+                <span id="essayTopicTag" class="text-[11px] font-bold px-2 py-0.5 rounded-full subtle-box">Topic</span>
+                <span id="essayDiffTag" class="text-[11px] font-bold px-2 py-0.5 rounded-full badge-easy">Dễ</span>
+              </div>
+              <p id="essayPromptBanner" class="text-sm font-semibold"></p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button class="btn-soft !text-xs" onclick="switchWriteSubTab('outline')">← Xem / Sửa Outline</button>
+              <button class="btn-primary !text-xs" onclick="saveFullEssay()">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Lưu Đã Full Bài
+              </button>
+            </div>
+          </div>
+
+          <!-- Collapsible Image & Outline Preview -->
+          <details class="subtle-box px-3 py-2 text-xs">
+            <summary class="cursor-pointer font-semibold select-none">Xem nhanh Outline &amp; Hình ảnh đề bài</summary>
+            <div class="mt-2 grid grid-cols-1 md:grid-cols-2 gap-3">
+              <pre id="essayOutlineRef" class="whitespace-pre-wrap font-sans text-xs p-2 rounded-lg" style="background-color: var(--bg-surface);"></pre>
+              <div id="essayImageRefWrap" class="hidden">
+                <img id="essayImageRef" src="" alt="Task 1 Reference" class="max-h-48 rounded-lg border object-contain" style="border-color: var(--border-soft);" />
+              </div>
+            </div>
+          </details>
+
+          <!-- Shared Formatting Toolbar like Google Docs -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--border-soft);">
+            <div class="flex items-center gap-1 flex-wrap">
+              <span class="text-xs font-bold mr-1" style="color: var(--text-muted);">Công cụ soạn thảo:</span>
+              <button class="btn-ghost !px-2.5 !py-1 font-bold" onmousedown="event.preventDefault(); execFormat('bold')">B</button>
+              <button class="btn-ghost !px-2.5 !py-1 italic" onmousedown="event.preventDefault(); execFormat('italic')">I</button>
+              <button class="btn-ghost !px-2.5 !py-1 underline" onmousedown="event.preventDefault(); execFormat('underline')">U</button>
+              <button class="btn-ghost !px-2 !py-1 text-xs" onmousedown="event.preventDefault(); execHighlight()">
+                <i data-lucide="highlighter" class="w-3.5 h-3.5"></i> Highlight
+              </button>
+              <button class="btn-ghost !px-2 !py-1 text-xs" onmousedown="event.preventDefault(); execFormat('removeFormat')">
+                <i data-lucide="eraser" class="w-3.5 h-3.5"></i> Xóa định dạng
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="text-xs font-semibold" style="color: var(--text-muted);">Band tự chấm / được chấm:</label>
+              <select id="writeBandInput" class="input-field !py-1 !px-2 !text-xs">
+                <option value="">Chưa chấm</option>
+                <option value="5.5">5.5</option>
+                <option value="6.0">6.0</option>
+                <option value="6.5">6.5</option>
+                <option value="7.0">7.0</option>
+                <option value="7.5">7.5</option>
+                <option value="8.0">8.0</option>
+                <option value="8.5">8.5</option>
+                <option value="9.0">9.0</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2-Column Draft & Final Workspace -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Left: DRAFT -->
+          <div class="surface-card p-4 flex flex-col space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b" style="border-color: var(--border-soft);">
+              <div>
+                <h3 class="text-sm font-bold">Bản DRAFT (Bài viết đầu tiên)</h3>
+                <span id="draftWordCount" class="text-xs font-medium" style="color: var(--text-muted);">0 từ</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="draftTimerDisplay" class="text-sm font-bold px-2.5 py-1 rounded-lg subtle-box">00:00</span>
+                <button id="draftTimerToggleBtn" class="btn-soft !py-1 !px-2.5 !text-xs" onclick="toggleTimer('draft')">
+                  <i data-lucide="play" class="w-3.5 h-3.5"></i> Đếm giờ
+                </button>
+              </div>
+            </div>
+            <div id="writeDraftEditor" class="rich-editor flex-1 min-h-[380px]" contenteditable="true" data-placeholder="Viết bài Draft của bạn tại đây..." oninput="updateWordCount('writeDraftEditor', 'draftWordCount')"></div>
+            <div class="flex justify-end">
+              <button class="btn-soft !text-xs" onclick="copyDraftToFinal()">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép Draft sang Final để sửa →
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: FINAL -->
+          <div class="surface-card p-4 flex flex-col space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b" style="border-color: var(--border-soft);">
+              <div>
+                <h3 class="text-sm font-bold">Bản FINAL (Sau khi chỉnh sửa &amp; nâng cấp)</h3>
+                <span id="finalWordCount" class="text-xs font-medium" style="color: var(--text-muted);">0 từ</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="finalTimerDisplay" class="text-sm font-bold px-2.5 py-1 rounded-lg subtle-box">00:00</span>
+                <button id="finalTimerToggleBtn" class="btn-soft !py-1 !px-2.5 !text-xs" onclick="toggleTimer('final')">
+                  <i data-lucide="play" class="w-3.5 h-3.5"></i> Đếm giờ
+                </button>
+                <button class="btn-soft !py-1 !px-2.5 !text-xs" onclick="rewriteFinalVersion()" title="Lưu bản Final hiện tại vào lịch sử và viết lại bản Final mới">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Viết lại Final
+                </button>
+              </div>
+            </div>
+            <div id="writeFinalEditor" class="rich-editor flex-1 min-h-[380px]" contenteditable="true" data-placeholder="Chỉnh sửa, nâng cấp từ vựng/cấu trúc cho bản Final..." oninput="updateWordCount('writeFinalEditor', 'finalWordCount')"></div>
+            <div id="finalHistoryWrap" class="hidden pt-2 border-t" style="border-color: var(--border-soft);">
+              <p class="text-xs font-bold mb-1.5" style="color: var(--text-muted);">Lịch sử các bản Final trước đó:</p>
+              <div id="finalHistoryList" class="space-y-1.5 max-h-32 overflow-y-auto"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WRITE TAB 4: WRITING TRACKER -->
+      <div id="write-tab-tracker" class="hidden space-y-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="surface-card p-4">
+            <p class="text-xs font-semibold" style="color: var(--text-muted);">Đã Full Bài / Tổng Đề</p>
+            <p id="statWriteRatio" class="text-2xl font-bold mt-1">0 / 0</p>
+          </div>
+          <div class="surface-card p-4">
+            <p class="text-xs font-semibold" style="color: var(--text-muted);">Band trung bình</p>
+            <p id="statWriteAvgBand" class="text-2xl font-bold mt-1">0.0</p>
+          </div>
+          <div class="surface-card p-4">
+            <p class="text-xs font-semibold" style="color: var(--text-muted);">TB Thời gian Outline</p>
+            <p id="statWriteAvgOutline" class="text-2xl font-bold mt-1">0p</p>
+          </div>
+          <div class="surface-card p-4">
+            <p class="text-xs font-semibold" style="color: var(--text-muted);">TB Thời gian Full (Draft+Final)</p>
+            <p id="statWriteAvgFull" class="text-2xl font-bold mt-1">0p</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="surface-card p-4">
+            <h3 class="text-sm font-bold mb-3">Biểu đồ Điểm Band Writing</h3>
+            <div class="relative h-64">
+              <canvas id="writeBandChart"></canvas>
+            </div>
+          </div>
+          <div class="surface-card p-4">
+            <h3 class="text-sm font-bold mb-3">Phân bổ Thời gian (Outline vs Draft vs Final - phút)</h3>
+            <div class="relative h-64">
+              <canvas id="writeTimeChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: LIS & SPEAK ==================== -->
+    <section id="section-lisspeak" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex p-1 rounded-xl gap-1" style="background-color: var(--bg-subtle);">
+          <button class="sub-tab active" data-ls-tab="vocab" onclick="switchLSTab('vocab')">Kho Từ Vựng &amp; Cụm Hay</button>
+          <button class="sub-tab" data-ls-tab="logs" onclick="switchLSTab('logs')">Nhật Ký Sau Nghe &amp; Nói</button>
+          <button class="sub-tab" data-ls-tab="flashcard" onclick="switchLSTab('flashcard')">Ôn Tập Flashcard</button>
+        </div>
+      </div>
+
+      <!-- LIS & SPEAK TAB 1: VOCABULARY & EXPRESSIONS -->
+      <div id="ls-tab-vocab" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Quick Add Form -->
+        <div class="lg:col-span-4">
+          <div class="surface-card p-4 space-y-3 sticky top-[70px]">
+            <h3 class="text-sm font-bold flex items-center gap-1.5">
+              <i data-lucide="plus-circle" class="w-4 h-4" style="color: var(--accent-strong);"></i>
+              Lưu nhanh sau khi Nghe / Nói
+            </h3>
+            <div>
+              <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Từ / Cụm từ / Idiom</label>
+              <input id="lsWordInput" type="text" class="input-field w-full" placeholder="VD: hit the ground running" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Kỹ năng</label>
+                <select id="lsSkillInput" class="input-field w-full">
+                  <option value="Cả hai">Lis &amp; Speak</option>
+                  <option value="Listening">Listening</option>
+                  <option value="Speaking">Speaking</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Topic</label>
+                <input id="lsTopicInput" type="text" class="input-field w-full" placeholder="VD: Work, Daily..." />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Phiên âm / Lưu ý phát âm</label>
+              <input id="lsIpaInput" type="text" class="input-field w-full" placeholder="VD: /ˌhɪt ðə ɡraʊnd ˈrʌnɪŋ/" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Nghĩa tiếng Việt</label>
+              <input id="lsMeaningInput" type="text" class="input-field w-full" placeholder="VD: Bắt tay vào làm ngay đầy năng lượng" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Câu ví dụ / Ngữ cảnh nghe-nói</label>
+              <textarea id="lsExampleInput" rows="2" class="input-field w-full" placeholder="VD: She hit the ground running in her new role."></textarea>
+            </div>
+            <button class="btn-primary w-full justify-center" onclick="addLSVocab()">
+              <i data-lucide="bookmark-plus" class="w-4 h-4"></i> Lưu vào Kho Từ Vựng
+            </button>
+          </div>
+        </div>
+
+        <!-- Vocab List & Filters -->
+        <div class="lg:col-span-8 space-y-3">
+          <div class="surface-card p-3.5 flex flex-wrap items-center gap-2.5">
+            <div class="relative flex-1 min-w-[180px]">
+              <input id="lsSearchInput" type="text" class="input-field w-full pl-9" placeholder="Tìm từ vựng, nghĩa, topic..." oninput="renderLSVocab()" />
+              <i data-lucide="search" class="w-4 h-4 absolute left-3 top-2.5" style="color: var(--text-muted);"></i>
+            </div>
+            <select id="lsFilterSkill" class="input-field" onchange="renderLSVocab()">
+              <option value="all">Tất cả kỹ năng</option>
+              <option value="Listening">Listening</option>
+              <option value="Speaking">Speaking</option>
+              <option value="Cả hai">Lis &amp; Speak</option>
+            </select>
+            <select id="lsFilterMastery" class="input-field" onchange="renderLSVocab()">
+              <option value="all">Mọi trạng thái</option>
+              <option value="Mới">Mới lưu</option>
+              <option value="Đang ôn">Đang ôn</option>
+              <option value="Đã thuộc">Đã thuộc</option>
+            </select>
+          </div>
+
+          <div id="lsVocabList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- LIS & SPEAK TAB 2: POST-PRACTICE LOGS -->
+      <div id="ls-tab-logs" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-5">
+          <div class="surface-card p-4 space-y-3">
+            <h3 class="text-sm font-bold">Ghi chú sau buổi luyện Nghe / Nói</h3>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Buổi luyện</label>
+                <select id="logTypeInput" class="input-field w-full">
+                  <option value="Listening">Listening</option>
+                  <option value="Speaking">Speaking</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Ngày</label>
+                <input id="logDateInput" type="date" class="input-field w-full" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Nguồn / Đề bài (VD: Cam 18 Test 2 / Speaking Part 2)</label>
+              <input id="logTitleInput" type="text" class="input-field w-full" placeholder="Nhập tên bài nghe hoặc đề nói..." />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Điểm / Band / Tự đánh giá</label>
+              <input id="logScoreInput" type="text" class="input-field w-full" placeholder="VD: 34/40 (Band 7.5) hoặc Fluency ổn, vấp Part 3" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Lỗi sai / Ý tưởng hay muốn rút kinh nghiệm</label>
+              <textarea id="logNotesInput" rows="4" class="input-field w-full" placeholder="- Bị bẫy distractor ở Section 3...&#10;- Ý tưởng Speaking hay có thể dùng lại..."></textarea>
+            </div>
+            <button class="btn-primary w-full justify-center" onclick="addLSLog()">
+              <i data-lucide="save" class="w-4 h-4"></i> Lưu Nhật Ký Luyện Tập
+            </button>
+          </div>
+        </div>
+        <div class="lg:col-span-7 space-y-3">
+          <div id="lsLogsList" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- LIS & SPEAK TAB 3: FLASHCARD REVIEW -->
+      <div id="ls-tab-flashcard" class="hidden">
+        <div class="surface-card p-6 max-w-2xl mx-auto text-center space-y-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold px-3 py-1 rounded-full" style="background-color: var(--accent-soft);">Ôn tập nhanh từ vựng Nghe &amp; Nói</span>
+            <span id="fcCounter" class="text-xs font-semibold" style="color: var(--text-muted);">0 / 0</span>
+          </div>
+
+          <div id="fcCard" class="subtle-box p-8 min-h-[230px] flex flex-col items-center justify-center cursor-pointer select-none transition-transform hover:scale-[1.01]" onclick="flipFlashcard()">
+            <p id="fcFrontWord" class="text-2xl font-bold"></p>
+            <p id="fcFrontIpa" class="text-sm mt-1" style="color: var(--text-muted);"></p>
+            <div id="fcBackContent" class="hidden mt-4 pt-4 border-t w-full space-y-1.5" style="border-color: var(--border-soft);">
+              <p id="fcMeaning" class="text-base font-semibold"></p>
+              <p id="fcExample" class="text-xs italic" style="color: var(--text-muted);"></p>
+            </div>
+            <p id="fcHint" class="text-[11px] mt-4" style="color: var(--text-muted);">Nhấn vào thẻ để lật xem nghĩa</p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <button class="btn-soft" onclick="prevFlashcard()">← Trước</button>
+            <button class="btn-soft" onclick="speakCurrentFlashcard()">
+              <i data-lucide="volume-2" class="w-4 h-4"></i> Nghe phát âm
+            </button>
+            <button class="btn-primary" onclick="markFlashcardMastered()">
+              <i data-lucide="check" class="w-4 h-4"></i> Đã thuộc
+            </button>
+            <button class="btn-soft" onclick="nextFlashcard()">Tiếp →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- AI Feedback Modal -->
+  <div id="aiModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="surface-card max-w-xl w-full p-5 space-y-3.5 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-2.5" style="border-color: var(--border-soft);">
+        <h3 id="aiModalTitle" class="text-base font-bold flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-4 h-4" style="color: var(--accent-strong);"></i>
+          Kết quả Chấm Chữa AI
+        </h3>
+        <button class="btn-ghost !p-1" onclick="closeModal('aiModal')">✕</button>
+      </div>
+      <div id="aiModalBody" class="text-sm space-y-3 leading-relaxed"></div>
+      <div class="flex justify-end pt-2">
+        <button class="btn-primary" onclick="closeModal('aiModal')">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings & Backup Modal -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="surface-card max-w-lg w-full p-5 space-y-4">
+      <div class="flex items-center justify-between border-b pb-2.5" style="border-color: var(--border-soft);">
+        <h3 class="text-base font-bold">Cài đặt AI &amp; Quản lý Dữ liệu</h3>
+        <button class="btn-ghost !p-1" onclick="closeModal('settingsModal')">✕</button>
+      </div>
+
+      <div class="space-y-2">
+        <label class="block text-xs font-bold">Gemini API Key (Tùy chọn cho chấm Reading sâu hơn)</label>
+        <input id="geminiKeyInput" type="password" class="input-field w-full" placeholder="Để trống nếu dùng Bộ phân tích thông minh tích hợp sẵn..." />
+        <p class="text-[11.5px]" style="color: var(--text-muted);">
+          Nếu không nhập key, hệ thống vẫn chấm Ý chính &amp; Paraphrase bằng bộ phân tích từ khóa/cấu trúc chạy trực tiếp trên trình duyệt.
+        </p>
+        <button class="btn-soft !text-xs" onclick="saveGeminiKey()">Lưu API Key</button>
+      </div>
+
+      <div class="pt-3 border-t space-y-2.5" style="border-color: var(--border-soft);">
+        <p class="text-xs font-bold">Sao lưu &amp; Khôi phục toàn bộ kho học tập</p>
+        <div class="flex flex-wrap gap-2">
+          <button class="btn-primary !text-xs" onclick="exportAllData()">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Xuất file Backup (.json)
+          </button>
+          <input id="importJsonInput" type="file" accept=".json" class="hidden" onchange="importAllData(event)" />
+          <button class="btn-soft !text-xs" onclick="document.getElementById('importJsonInput').click()">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i> Nhập file Backup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal (No native confirm()) -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="surface-card max-w-sm w-full p-5 space-y-4">
+      <h3 class="text-base font-bold">Xác nhận</h3>
+      <p id="confirmModalMsg" class="text-sm" style="color: var(--text-muted);"></p>
+      <div class="flex justify-end gap-2">
+        <button class="btn-soft" onclick="closeModal('confirmModal')">Hủy</button>
+        <button id="confirmModalOkBtn" class="btn-primary">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl text-sm font-semibold shadow-lg transition-all" style="background-color: var(--text-main); color: var(--bg-surface);"></div>
+
+  <script>
+    // ==================== STATE & STORAGE ====================
+    const STORAGE_KEY = 'minh_thanh_ielts_studio_v1';
+
+    const MOODS = [
+      { id: 'pink', name: 'Hồng Pastel', color: '#e879a6' },
+      { id: 'green', name: 'Xanh Lá Pastel', color: '#5eb88a' },
+      { id: 'blue', name: 'Xanh Dương Pastel', color: '#6da5f2' },
+      { id: 'yellow', name: 'Vàng Pastel', color: '#eab338' },
+      { id: 'orange', name: 'Cam Pastel', color: '#f28f5e' },
+      { id: 'purple', name: 'Tím Pastel', color: '#9f80ec' },
+      { id: 'brown', name: 'Nâu Ấm Áp', color: '#b08565' }
+    ];
+
+    const DEFAULT_STATE = {
+      prefs: {
+        theme: 'pink',
+        mode: 'light',
+        font: "'Be Vietnam Pro', sans-serif",
+        geminiKey: ''
+      },
+      readings: [
+        {
+          id: 'r_sample_1',
+          title: 'Cam 18 Test 1 - Urban Farming (Mẫu)',
+          band: 7.0,
+          date: '2026-11-15',
+          paragraphs: [
+            {
+              rawHtml: 'In Paris, urban farmers are trying a soil-free approach to agriculture that uses less space and fewer resources. Could it help cities face the threats to our food supplies?',
+              mainIdea: 'Giới thiệu mô hình nông nghiệp đô thị không dùng đất tại Paris giúp tiết kiệm diện tích và tài nguyên.',
+              summary: 'Paris đang thử nghiệm trồng trọt không cần đất nhằm giảm thiểu không gian sử dụng và bảo vệ nguồn cung thực phẩm trước các thách thức đô thị.',
+              vocab: 'soil-free approach: phương pháp không dùng đất\nface the threats to: đối mặt với mối đe dọa tới'
+            },
+            {
+              rawHtml: 'On top of a striking new exhibition hall in southern Paris, the world’s largest urban rooftop farm has started to bear fruit. Strawberries that are small, intensely flavoured and resplendently red sprout abundantly from large plastic tubes.',
+              mainIdea: 'Trang trại trên mái lớn nhất thế giới ở phía nam Paris đã bắt đầu thu hoạch thành công dâu tây trồng trong ống nhựa.',
+              summary: 'Nằm trên mái một trung tâm triển lãm tại Paris, nông trại đô thị quy mô kỷ lục này đang cho ra những trái dâu tây đậm vị trồng bằng hệ thống ống đứng.',
+              vocab: 'bear fruit (idiom/literal): đơm hoa kết trái / mang lại kết quả\nintensely flavoured: đậm đà hương vị'
+            }
+          ]
+        }
+      ],
+      writings: [
+        {
+          id: 'w_sample_1',
+          taskType: 'Task 2',
+          topic: 'Environment',
+          prompt: 'Some people think that the best way to solve environmental problems is to increase the price of fuel. To what extent do you agree or disagree?',
+          imageData: '',
+          outlineText: '- Intro: Paraphrase + Partly agree (tăng giá xăng giúp giảm khí thải nhưng cần thêm giải pháp giao thông công cộng).\n- Body 1: Lợi ích của tăng giá nhiên liệu (giảm phương tiện cá nhân, thúc đẩy xe điện).\n- Body 2: Hạn chế nếu chỉ tăng giá (ảnh hưởng người thu nhập thấp -> cần đầu tư public transport).\n- Conclusion: Khẳng định lại quan điểm.',
+          outlineSeconds: 510,
+          outlineWindow: '14:00 → 14:09',
+          difficulty: 'Easy',
+          status: 'full_done',
+          draftHtml: '<p>Increasing fuel prices is often proposed as an effective measure to tackle environmental degradation. While this approach can curb excessive driving, I believe it should be combined with better public transit.</p>',
+          draftSeconds: 1320,
+          finalHtml: '<p>Raising the cost of fossil fuels is widely debated as a primary remedy for ecological issues. Although higher fuel taxes can deter unnecessary private vehicle use, I contend that sustainable progress requires parallel investment in affordable public transportation.</p>',
+          finalSeconds: 780,
+          finalHistory: [],
+          band: '7.0',
+          date: '2026-12-05'
+        },
+        {
+          id: 'w_sample_2',
+          taskType: 'Task 1',
+          topic: 'Education',
+          prompt: 'The chart below shows the percentage of male and female students studying different subjects at a university in 2020.',
+          imageData: '',
+          outlineText: '- Overview: Nam chiếm ưu thế ở Engineering/IT; Nữ cao hơn ở Arts/Languages.\n- Body 1: Nhóm ngành chênh lệch lớn.\n- Body 2: Nhóm ngành cân bằng.',
+          outlineSeconds: 780,
+          outlineWindow: '19:10 → 19:23',
+          difficulty: 'Medium',
+          status: 'outline_done',
+          draftHtml: '',
+          draftSeconds: 0,
+          finalHtml: '',
+          finalSeconds: 0,
+          finalHistory: [],
+          band: '',
+          date: '2026-12-10'
+        }
+      ],
+      lsVocab: [
+        {
+          id: 'v_sample_1',
+          word: 'hit the ground running',
+          ipa: '/ˌhɪt ðə ɡraʊnd ˈrʌnɪŋ/',
+          meaning: 'Bắt tay vào công việc mới một cách nhanh chóng và đầy năng lượng',
+          example: 'With her prior internship, she was able to hit the ground running.',
+          skill: 'Cả hai',
+          topic: 'Work',
+          mastery: 'Đang ôn'
+        },
+        {
+          id: 'v_sample_2',
+          word: 'a double-edged sword',
+          ipa: '/ə ˌdʌb.əl.edʒd ˈsɔːd/',
+          meaning: 'Con dao hai lưỡi (vừa có lợi vừa có hại)',
+          example: 'Remote work can be a double-edged sword for work-life balance.',
+          skill: 'Speaking',
+          topic: 'Technology',
+          mastery: 'Đã thuộc'
+        }
+      ],
+      lsLogs: [
+        {
+          id: 'l_sample_1',
+          type: 'Listening',
+          date: '2026-12-11',
+          title: 'Cam 18 Test 2 - Section 3',
+          score: '33/40 (Band 7.5)',
+          notes: 'Hay bị lỡ số nhiều (plural -s) ở Section 1 và bị distractor đánh lừa khi người nói đổi ý ở phút cuối.'
+        }
+      ]
+    };
+
+    let state = loadState();
+    let currentReadId = null;
+    let currentReadParagraphs = [];
+    let currentWriteId = null;
+    let currentWriteImage = '';
+
+    // Timers state
+    const timers = {
+      outline: { seconds: 0, running: false, interval: null, startStr: '', endStr: '' },
+      draft: { seconds: 0, running: false, interval: null },
+      final: { seconds: 0, running: false, interval: null }
+    };
+
+    // Review state
+    let reviewCards = [];
+    let reviewIndex = 0;
+
+    // Flashcard state
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    // Charts
+    let readChartInstance = null;
+    let writeBandChartInstance = null;
+    let writeTimeChartInstance = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...DEFAULT_STATE,
+            ...parsed,
+            prefs: { ...DEFAULT_STATE.prefs, ...(parsed.prefs || {}) }
+          };
+        }
+      } catch (e) {
+        // Ignore storage error
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Bộ nhớ trình duyệt đầy, hãy xuất Backup JSON để lưu trữ an toàn!');
+      }
+    }
+
+    // ==================== INITIALIZATION ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      applyPrefs();
+      renderMoodDots();
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById('readDateInput').value = today;
+      document.getElementById('logDateInput').value = today;
+
+      // Load first sample reading if exists
+      if (state.readings.length > 0) {
+        loadReadingIntoEditor(state.readings[0].id);
+      } else {
+        renderReadingParagraphs();
+      }
+
+      renderWriteLibrary();
+      renderLSVocab();
+      renderLSLogs();
+      initFlashcards();
+      refreshIcons();
+    });
+
+    function refreshIcons() {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    // ==================== APPEARANCE: THEME, MODE, FONT ====================
+    function applyPrefs() {
+      document.body.setAttribute('data-theme', state.prefs.theme || 'pink');
+      document.body.setAttribute('data-mode', state.prefs.mode || 'light');
+      document.documentElement.style.setProperty('--font-main', state.prefs.font || "'Be Vietnam Pro', sans-serif");
+      document.getElementById('fontSelector').value = state.prefs.font || "'Be Vietnam Pro', sans-serif";
+      document.getElementById('geminiKeyInput').value = state.prefs.geminiKey || '';
+
+      const modeIcon = document.getElementById('modeIcon');
+      modeIcon.setAttribute('data-lucide', state.prefs.mode === 'dark' ? 'sun' : 'moon');
+
+      const moodObj = MOODS.find(m => m.id === state.prefs.theme) || MOODS[0];
+      document.getElementById('moodLabel').textContent = moodObj.name;
+      refreshIcons();
+    }
+
+    function renderMoodDots() {
+      const container = document.getElementById('moodDotsContainer');
+      container.innerHTML = MOODS.map(m => `
+        <button class="flex flex-col items-center gap-1 p-1 rounded-lg hover:bg-black/5" onclick="selectMood('${m.id}')" title="${m.name}">
+          <span class="mood-dot ${state.prefs.theme === m.id ? 'active' : ''}" style="background-color: ${m.color};"></span>
+          <span class="text-[10px] font-medium truncate w-full text-center">${m.name.replace(' Pastel', '')}</span>
+        </button>
+      `).join('');
+    }
+
+    function toggleMoodPopover() {
+      document.getElementById('moodPopover').classList.toggle('hidden');
+    }
+
+    function selectMood(themeId) {
+      state.prefs.theme = themeId;
+      saveState();
+      applyPrefs();
+      renderMoodDots();
+      updateChartsTheme();
+      toggleMoodPopover();
+      const m = MOODS.find(x => x.id === themeId);
+      showToast(`Đã đổi sang màu ${m.name}`);
+    }
+
+    function toggleLightDark() {
+      state.prefs.mode = state.prefs.mode === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyPrefs();
+      updateChartsTheme();
+    }
+
+    function changeFont(fontVal) {
+      state.prefs.font = fontVal;
+      saveState();
+      applyPrefs();
+      showToast('Đã đổi phông chữ');
+    }
+
+    function updateChartsTheme() {
+      if (!document.getElementById('read-tab-tracker').classList.contains('hidden')) renderReadTracker();
+      if (!document.getElementById('write-tab-tracker').classList.contains('hidden')) renderWriteTracker();
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchMainTab(tab) {
+      ['read', 'write', 'lisspeak'].forEach(t => {
+        document.getElementById(`section-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('[data-main-tab]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mainTab === tab);
+      });
+      if (tab === 'write') renderWriteLibrary();
+      refreshIcons();
+    }
+
+    function switchReadSubTab(tab) {
+      ['analyze', 'review', 'tracker'].forEach(t => {
+        document.getElementById(`read-tab-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('[data-read-tab]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.readTab === tab);
+      });
+      if (tab === 'review') {
+        populateReviewSelect();
+        startDeepReview(document.getElementById('reviewPassageSelect').value);
+      } else if (tab === 'tracker') {
+        renderReadTracker();
+      }
+      refreshIcons();
+    }
+
+    function switchWriteSubTab(tab) {
+      ['library', 'outline', 'essay', 'tracker'].forEach(t => {
+        document.getElementById(`write-tab-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('[data-write-tab]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.writeTab === tab);
+      });
+      if (tab === 'library') renderWriteLibrary();
+      if (tab === 'tracker') renderWriteTracker();
+      refreshIcons();
+    }
+
+    function switchLSTab(tab) {
+      ['vocab', 'logs', 'flashcard'].forEach(t => {
+        document.getElementById(`ls-tab-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('[data-ls-tab]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lsTab === tab);
+      });
+      if (tab === 'flashcard') initFlashcards();
+      refreshIcons();
+    }
+
+    // ==================== RICH TEXT FORMATTING ====================
+    function execFormat(cmd) {
+      document.execCommand(cmd, false, null);
+    }
+
+    function execHighlight() {
+      const sel = window.getSelection();
+      if (!sel || sel.rangeCount === 0 || sel.isCollapsed) {
+        showToast('Hãy bôi đen đoạn chữ muốn tô sáng trước nhé!');
+        return;
+      }
+      document.execCommand('hiliteColor', false, '#fef08a');
+    }
+
+    // ==================== READ SECTION ====================
+    function loadSampleReading() {
+      document.getElementById('readTitleInput').value = 'Cam 18 Test 1 - Urban Farming';
+      document.getElementById('readRawPaste').value =
+        "In Paris, urban farmers are trying a soil-free approach to agriculture that uses less space and fewer resources. Could it help cities face the threats to our food supplies?\n\n" +
+        "On top of a striking new exhibition hall in southern Paris, the world’s largest urban rooftop farm has started to bear fruit. Strawberries that are small, intensely flavoured and resplendently red sprout abundantly from large plastic tubes.\n\n" +
+        "Aeroponic farming, as the method is known, does not use soil at all. Instead, plants grow vertically in hollow towers, while a nutrient-rich mist is sprayed onto their roots, using up to 90 percent less water than traditional agriculture.";
+      splitReadingParagraphs();
+    }
+
+    function splitReadingParagraphs() {
+      const raw = document.getElementById('readRawPaste').value.trim();
+      if (!raw) {
+        showToast('Hãy dán nội dung bài đọc vào ô trước khi chia đoạn!');
+        return;
+      }
+      const blocks = raw.split(/\n\s*\n|\n/).map(s => s.trim()).filter(Boolean);
+      currentReadParagraphs = blocks.map((text, idx) => {
+        const existing = currentReadParagraphs[idx] || {};
+        return {
+          rawHtml: escapeHtml(text),
+          mainIdea: existing.mainIdea || '',
+          summary: existing.summary || '',
+          vocab: existing.vocab || ''
+        };
+      });
+      renderReadingParagraphs();
+      document.getElementById('pasteCollapse').open = false;
+      showToast(`Đã tự động chia thành ${currentReadParagraphs.length} đoạn riêng biệt!`);
+    }
+
+    function renderReadingParagraphs() {
+      const container = document.getElementById('readParagraphsContainer');
+      document.getElementById('readParaCountBadge').textContent = `${currentReadParagraphs.length} đoạn`;
+
+      if (currentReadParagraphs.length === 0) {
+        container.innerHTML = `
+          <div class="surface-card p-8 text-center space-y-2">
+            <p class="text-sm font-semibold">Chưa có đoạn văn nào được chia</p>
+            <p class="text-xs" style="color: var(--text-muted);">Hãy dán bài Reading vào ô phía trên và nhấn <b>Chia đoạn tự động</b> để bắt đầu phân tích 2 bên.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = currentReadParagraphs.map((p, idx) => `
+        <div class="surface-card p-4 space-y-3">
+          <div class="flex items-center justify-between border-b pb-2" style="border-color: var(--border-soft);">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full" style="background-color: var(--accent-soft);">Đoạn ${idx + 1}</span>
+            <span class="text-[11.5px]" style="color: var(--text-muted);">Trái: Bản Raw (In đậm/Nghiêng/Gạch chân) • Phải: Phân tích của tôi</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- LEFT: RAW FORMATTED -->
+            <div class="flex flex-col space-y-1.5">
+              <label class="text-xs font-bold" style="color: var(--text-muted);">Bản RAW (Đoạn ${idx + 1})</label>
+              <div id="rawPara_${idx}" class="rich-editor flex-1 min-h-[190px]" contenteditable="true"
+                oninput="syncRawPara(${idx}, this.innerHTML)">${p.rawHtml}</div>
+            </div>
+
+            <!-- RIGHT: USER ANALYSIS -->
+            <div class="space-y-3">
+              <!-- Main Idea + AI Check -->
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-xs font-bold" style="color: var(--text-muted);">1. Ý chính của đoạn</label>
+                  <button class="btn-soft !py-1 !px-2.5 !text-[11.5px]" onclick="checkMainIdeaWithAI(${idx})">
+                    <i data-lucide="sparkles" class="w-3 h-3"></i> AI Check Ý Chính
+                  </button>
+                </div>
+                <textarea rows="2" class="input-field w-full text-sm" placeholder="Viết ý chính đoạn ${idx + 1} theo cách hiểu của bạn..."
+                  oninput="currentReadParagraphs[${idx}].mainIdea = this.value">${escapeHtml(p.mainIdea)}</textarea>
+              </div>
+
+              <!-- Summary / Paraphrase + AI Check -->
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-xs font-bold" style="color: var(--text-muted);">2. Tóm tắt &amp; Rèn Paraphrase</label>
+                  <button class="btn-soft !py-1 !px-2.5 !text-[11.5px]" onclick="checkParaphraseWithAI(${idx})">
+                    <i data-lucide="wand-2" class="w-3 h-3"></i> AI Check Paraphrase &amp; Ý Nổi Bật
+                  </button>
+                </div>
+                <textarea rows="2" class="input-field w-full text-sm" placeholder="Viết lại tóm tắt bằng từ vựng/cấu trúc khác văn bản gốc..."
+                  oninput="currentReadParagraphs[${idx}].summary = this.value">${escapeHtml(p.summary)}</textarea>
+              </div>
+
+              <!-- Vocab & Structures (No AI) -->
+              <div>
+                <label class="block text-xs font-bold mb-1" style="color: var(--text-muted);">3. Từ vựng &amp; Cấu trúc tự ghi chú (Không cần AI)</label>
+                <textarea rows="2" class="input-field w-full text-sm" placeholder="Ghi lại collocation, từ mới, cấu trúc câu hay học được từ đoạn ${idx + 1}..."
+                  oninput="currentReadParagraphs[${idx}].vocab = this.value">${escapeHtml(p.vocab)}</textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      refreshIcons();
+    }
+
+    function syncRawPara(idx, html) {
+      if (currentReadParagraphs[idx]) {
+        currentReadParagraphs[idx].rawHtml = html;
+      }
+    }
+
+    function newReadingSession() {
+      currentReadId = null;
+      currentReadParagraphs = [];
+      document.getElementById('readTitleInput').value = '';
+      document.getElementById('readRawPaste').value = '';
+      document.getElementById('readBandInput').value = '7.0';
+      document.getElementById('readDateInput').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('pasteCollapse').open = true;
+      renderReadingParagraphs();
+      showToast('Đã tạo phiên phân tích Reading mới');
+    }
+
+    function saveCurrentReading() {
+      const title = document.getElementById('readTitleInput').value.trim();
+      const band = parseFloat(document.getElementById('readBandInput').value) || 6.5;
+      const date = document.getElementById('readDateInput').value || new Date().toISOString().slice(0, 10);
+
+      if (!title) {
+        showToast('Hãy nhập Tên bài đọc trước khi lưu nhé!');
+        return;
+      }
+      if (currentReadParagraphs.length === 0) {
+        showToast('Hãy dán và chia đoạn bài đọc trước khi lưu!');
+        return;
+      }
+
+      const item = {
+        id: currentReadId || ('r_' + Date.now()),
+        title,
+        band,
+        date,
+        paragraphs: JSON.parse(JSON.stringify(currentReadParagraphs))
+      };
+
+      const idx = state.readings.findIndex(r => r.id === item.id);
+      if (idx >= 0) {
+        state.readings[idx] = item;
+      } else {
+        state.readings.unshift(item);
+        currentReadId = item.id;
+      }
+      saveState();
+      showToast(`Đã lưu "${title}" (Band ${band.toFixed(1)}) vào Tracker!`);
+    }
+
+    function loadReadingIntoEditor(id) {
+      const found = state.readings.find(r => r.id === id);
+      if (!found) return;
+      currentReadId = found.id;
+      document.getElementById('readTitleInput').value = found.title;
+      document.getElementById('readBandInput').value = found.band.toFixed(1);
+      document.getElementById('readDateInput').value = found.date;
+      currentReadParagraphs = JSON.parse(JSON.stringify(found.paragraphs));
+      document.getElementById('pasteCollapse').open = false;
+      renderReadingParagraphs();
+      switchReadSubTab('analyze');
+    }
+
+    // ==================== AI CHECKER (DUAL MODE: GEMINI API OR SMART LOCAL ANALYZER) ====================
+    function stripHtml(html) {
+      const div = document.createElement('div');
+      div.innerHTML = html || '';
+      return (div.textContent || div.innerText || '').trim();
+    }
+
+    function extractKeyTerms(text) {
+      const stop = new Set(['the','a','an','and','or','but','in','on','at','to','for','of','with','by','is','are','was','were','be','been','being','that','this','these','those','it','its','as','from','into','about','than','which','who','whom','can','could','will','would','should','may','might','has','have','had','do','does','did','not','more','most','very','such','also','only']);
+      const words = (text.toLowerCase().match(/[a-z0-9'-]{3,}/g) || []).filter(w => !stop.has(w));
+      const freq = {};
+      words.forEach(w => { freq[w] = (freq[w] || 0) + 1; });
+      return Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 8).map(e => e[0]);
+    }
+
+    async function checkMainIdeaWithAI(idx) {
+      const p = currentReadParagraphs[idx];
+      const rawText = stripHtml(p.rawHtml);
+      const userMain = (p.mainIdea || '').trim();
+
+      if (!userMain) {
+        showToast('Bạn hãy viết Ý chính trước rồi mới nhấn AI Check nhé!');
+        return;
+      }
+
+      if (state.prefs.geminiKey) {
+        await callGeminiFeedback(
+          `Kiểm tra Ý chính - Đoạn ${idx + 1}`,
+          `Bạn là giám khảo IELTS Reading. Hãy đánh giá bằng tiếng Việt xem "Ý chính học viên viết" có nắm đúng trọng tâm của "Đoạn văn gốc" không, chỉ ra điểm đúng, điểm còn thiếu (nếu có) và gợi ý 1 câu ý chính chuẩn súc tích.\n\nĐoạn văn gốc:\n${rawText}\n\nÝ chính học viên viết:\n${userMain}`
+        );
+        return;
+      }
+
+      // Smart Local Analyzer fallback
+      const keys = extractKeyTerms(rawText);
+      const userLower = userMain.toLowerCase();
+      const wordCount = userMain.split(/\s+/).length;
+      const numbersInRaw = rawText.match(/\d+%?/g) || [];
+      const missedNums = numbersInRaw.filter(n => !userMain.includes(n));
+
+      const matchedTerms = keys.filter(k => userLower.includes(k));
+      const isShort = wordCount < 6;
+
+      let html = `
+        <div class="subtle-box p-3 space-y-2">
+          <div class="font-bold text-sm">Đánh giá Ý chính (Đoạn ${idx + 1})</div>
+          <p><b>Độ dài:</b> ${wordCount} từ ${isShort ? '— <span class="text-amber-600 font-semibold">Hơi ngắn, nên viết trọn vẹn 1 mệnh đề nêu chủ thể + hành động chính.</span>' : '— Độ dài súc tích, phù hợp để nắm ý chính.'}</p>
+          <p><b>Từ khóa trọng tâm trong đoạn gốc:</b> ${keys.map(k => `<span class="px-1.5 py-0.5 rounded text-xs" style="background: var(--accent-soft);">${k}</span>`).join(' ')}</p>
+          ${matchedTerms.length > 0 ? `<p><b>Điểm tốt:</b> Bạn đã giữ được các khái niệm liên quan (${matchedTerms.join(', ')}).</p>` : `<p><b>Ghi chú ngôn ngữ:</b> Bạn đang diễn đạt bằng tiếng Việt / từ đồng nghĩa — rất tốt để hiểu sâu, hãy tự đối chiếu xem đã đủ 2 vế: <i>Đối tượng chính là gì</i> + <i>Điều gì xảy ra/luận điểm là gì</i>.</p>`}
+          ${missedNums.length > 0 ? `<p><b>Lưu ý số liệu:</b> Đoạn gốc có số liệu <b>${missedNums.join(', ')}</b> — hãy kiểm tra xem số liệu này có phải trọng tâm đoạn không.</p>` : ''}
+        </div>
+        <p class="text-xs" style="color: var(--text-muted);">Mẹo: Bạn có thể nhập Gemini API Key trong phần Cài đặt (góc trên phải) nếu muốn AI phân tích ngữ nghĩa tiếng Việt-Anh sâu hơn.</p>
+      `;
+      openAIModal(`AI Check Ý Chính - Đoạn ${idx + 1}`, html);
+    }
+
+    async function checkParaphraseWithAI(idx) {
+      const p = currentReadParagraphs[idx];
+      const rawText = stripHtml(p.rawHtml);
+      const userSum = (p.summary || '').trim();
+
+      if (!userSum) {
+        showToast('Bạn hãy viết phần Tóm tắt & Paraphrase trước nhé!');
+        return;
+      }
+
+      if (state.prefs.geminiKey) {
+        await callGeminiFeedback(
+          `Check Paraphrase & Nội dung nổi bật - Đoạn ${idx + 1}`,
+          `Bạn là giám khảo IELTS. Hãy nhận xét bằng tiếng Việt về bản "Tóm tắt & Paraphrase" của học viên so với "Đoạn gốc":\n1. Có bao quát đủ toàn bộ nội dung nổi bật của đoạn không? Thiếu ý quan trọng nào không?\n2. Khả năng paraphrase có tốt không (có bị chép nguyên văn cụm từ gốc nhiều không)?\n3. Gợi ý 1-2 cách paraphrase hay hơn.\n\nĐoạn gốc:\n${rawText}\n\nBản tóm tắt của học viên:\n${userSum}`
+        );
+        return;
+      }
+
+      // Smart Local Paraphrase & Coverage Analyzer
+      const rawWords = (rawText.toLowerCase().match(/[a-z]{4,}/g) || []);
+      const sumWords = (userSum.toLowerCase().match(/[a-z]{4,}/g) || []);
+      const rawSet = new Set(rawWords);
+      const overlap = sumWords.filter(w => rawSet.has(w));
+      const overlapPct = sumWords.length > 0 ? Math.round((overlap.length / sumWords.length) * 100) : 0;
+      const keys = extractKeyTerms(rawText);
+
+      let paraphraseVerdict = '';
+      if (sumWords.length < 4) {
+        paraphraseVerdict = 'Bạn đang tóm tắt bằng tiếng Việt (hoặc rất ngắn). Để rèn Paraphrase cho IELTS, hãy thử viết thêm 1 câu tiếng Anh dùng từ đồng nghĩa!';
+      } else if (overlapPct > 55) {
+        paraphraseVerdict = `<span class="text-red-500 font-semibold">Mức trùng từ gốc hơi cao (~${overlapPct}%).</span> Bạn nên thay các động từ/tính từ lặp (${[...new Set(overlap)].slice(0, 5).join(', ')}) bằng từ đồng nghĩa hoặc đổi cấu trúc chủ động ↔ bị động.`;
+      } else {
+        paraphraseVerdict = `<span class="text-emerald-600 font-semibold">Paraphrase rất tốt!</span> Tỷ lệ lặp từ gốc thấp (~${overlapPct}%), cho thấy bạn đã diễn đạt lại bằng vốn từ của mình.`;
+      }
+
+      const html = `
+        <div class="subtle-box p-3 space-y-2.5">
+          <div class="font-bold text-sm">Đánh giá Tóm tắt &amp; Paraphrase (Đoạn ${idx + 1})</div>
+          <p><b>Độ khác biệt so với văn bản gốc:</b> ${paraphraseVerdict}</p>
+          <p><b>Checklist nội dung nổi bật cần có trong đoạn:</b><br/>
+            Hãy rà soát lại xem bản tóm tắt của bạn đã chạm tới các ý gắn với từ khóa: <b>${keys.join(', ')}</b> chưa.
+          </p>
+        </div>
+        <p class="text-xs" style="color: var(--text-muted);">Mẹo: Thêm Gemini API Key ở nút Cài đặt để nhận chấm chữa chi tiết từng cụm paraphrase.</p>
+      `;
+      openAIModal(`AI Check Paraphrase - Đoạn ${idx + 1}`, html);
+    }
+
+    async function callGeminiFeedback(title, prompt) {
+      openAIModal(title, '<div class="flex items-center gap-2 py-4"><span class="animate-spin inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full"></span> Đang phân tích bài làm của bạn...</div>');
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.prefs.geminiKey)}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        if (!res.ok) throw new Error('API error');
+        const data = await res.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Không nhận được phản hồi.';
+        document.getElementById('aiModalBody').innerHTML = `<div class="whitespace-pre-wrap">${escapeHtml(text)}</div>`;
+      } catch (err) {
+        document.getElementById('aiModalBody').innerHTML = `<p class="text-red-500 font-semibold">Không thể kết nối Gemini API (kiểm tra lại API Key hoặc mạng). Hãy xóa key để dùng chế độ Phân tích thông minh nội bộ.</p>`;
+      }
+    }
+
+    function openAIModal(title, bodyHtml) {
+      document.getElementById('aiModalTitle').innerHTML = `<i data-lucide="sparkles" class="w-4 h-4" style="color: var(--accent-strong);"></i> ${title}`;
+      document.getElementById('aiModalBody').innerHTML = bodyHtml;
+      openModal('aiModal');
+      refreshIcons();
+    }
+
+    // ==================== READ DEEP REVIEW ====================
+    function populateReviewSelect() {
+      const sel = document.getElementById('reviewPassageSelect');
+      const opts = ['<option value="current">Bài đang mở hiện tại</option>'];
+      state.readings.forEach(r => {
+        opts.push(`<option value="${r.id}">${escapeHtml(r.title)} (${r.date})</option>`);
+      });
+      sel.innerHTML = opts.join('');
+    }
+
+    function startDeepReview(sourceVal) {
+      let passage = null;
+      if (sourceVal === 'current') {
+        passage = {
+          title: document.getElementById('readTitleInput').value.trim() || 'Bài đọc hiện tại',
+          paragraphs: currentReadParagraphs
+        };
+      } else {
+        passage = state.readings.find(r => r.id === sourceVal);
+      }
+
+      const wrap = document.getElementById('reviewWorkspace');
+      if (!passage || !passage.paragraphs || passage.paragraphs.length === 0) {
+        wrap.innerHTML = `<div class="subtle-box p-6 text-center text-sm">Chưa có đoạn văn nào để Review. Hãy phân tích ít nhất 1 bài đọc trước nhé!</div>`;
+        return;
+      }
+
+      // Build deep multi-layer review questions
+      reviewCards = [];
+      // 1. Big Picture
+      reviewCards.push({
+        tag: 'Tầng 1 • Bức tranh tổng thể',
+        q: `Nếu chỉ có 20 giây để giải thích bài "${passage.title}" nói về vấn đề gì và thái độ/mục đích của tác giả là gì, bạn sẽ nói thế nào?`,
+        answer: passage.paragraphs.map((p, i) => `• Đoạn ${i + 1}: ${p.mainIdea || '(Bạn chưa ghi ý chính)'}`).join('\n')
+      });
+
+      // 2. Paragraph-by-Paragraph Recall + Paraphrase Check
+      passage.paragraphs.forEach((p, idx) => {
+        const rawText = stripHtml(p.rawHtml);
+        const keys = extractKeyTerms(rawText).slice(0, 4).join(', ');
+        reviewCards.push({
+          tag: `Tầng 2 • Nhớ lại Đoạn ${idx + 1}`,
+          q: `Không nhìn văn bản gốc: Đoạn ${idx + 1} triển khai luận điểm gì? Nó đóng vai trò gì (mở đầu, ví dụ, đối lập, hay nguyên nhân-kết quả) so với đoạn trước?`,
+          answer: `Ý chính bạn đã ghi:\n${p.mainIdea || '(Trống)'}\n\nBản Paraphrase của bạn:\n${p.summary || '(Trống)'}\n\nĐoạn gốc:\n${rawText}`
+        });
+
+        if (keys) {
+          reviewCards.push({
+            tag: `Tầng 3 • Thử thách Paraphrase & Bẫy IELTS (Đoạn ${idx + 1})`,
+            q: `Trong đoạn ${idx + 1} có các từ khóa (${keys}). Nếu đề thi IELTS hỏi True/False/Not Given hoặc Matching Headings, tác giả có thể paraphrase các từ khóa này bằng từ/cấu trúc nào khác? Hãy tự nghĩ 2 cách diễn đạt lại!`,
+            answer: `Gợi ý từ vựng bạn đã rút ra ở đoạn ${idx + 1}:\n${p.vocab || '(Bạn chưa ghi từ vựng đoạn này)'}\n\nĐoạn gốc:\n${rawText}`
+          });
+        }
+      });
+
+      // 3. Vocab Recall
+      const allVocab = passage.paragraphs.map(p => p.vocab).filter(Boolean).join('\n');
+      if (allVocab.trim()) {
+        reviewCards.push({
+          tag: 'Tầng 4 • Kiểm tra Từ vựng & Cấu trúc tự học',
+          q: 'Bạn còn nhớ những từ vựng và cấu trúc đắt giá nào mình đã ghi lại từ bài này không? Hãy thử đặt 1 câu Speaking/Writing với ít nhất 2 cụm từ đó!',
+          answer: allVocab
+        });
+      }
+
+      reviewIndex = 0;
+      renderReviewCard();
+    }
+
+    function renderReviewCard() {
+      const wrap = document.getElementById('reviewWorkspace');
+      if (reviewCards.length === 0) return;
+      const card = reviewCards[reviewIndex];
+      const pct = Math.round(((reviewIndex + 1) / reviewCards.length) * 100);
+
+      wrap.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between text-xs font-semibold">
+            <span class="px-2.5 py-1 rounded-full" style="background-color: var(--accent-soft);">${card.tag}</span>
+            <span style="color: var(--text-muted);">Câu ${reviewIndex + 1} / ${reviewCards.length}</span>
+          </div>
+          <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: var(--bg-subtle);">
+            <div class="h-full transition-all duration-300" style="width: ${pct}%; background-color: var(--accent);"></div>
+          </div>
+
+          <div class="subtle-box p-5 space-y-4">
+            <p class="text-base font-bold leading-relaxed">${escapeHtml(card.q)}</p>
+            <textarea id="reviewUserAttempt" rows="3" class="input-field w-full" placeholder="Gõ nhanh câu trả lời tự nhớ lại của bạn vào đây (hoặc nhẩm trong đầu)..."></textarea>
+            <div id="reviewAnswerBox" class="hidden p-3.5 rounded-xl border text-xs leading-relaxed whitespace-pre-wrap" style="background-color: var(--bg-surface); border-color: var(--border-soft);">${escapeHtml(card.answer)}</div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button class="btn-soft" onclick="document.getElementById('reviewAnswerBox').classList.toggle('hidden')">
+              <i data-lucide="eye" class="w-4 h-4"></i> Đối chiếu bản gốc &amp; phân tích
+            </button>
+            <div class="flex items-center gap-2">
+              <button class="btn-soft" onclick="moveReview(-1)" ${reviewIndex === 0 ? 'disabled style="opacity:0.5"' : ''}>← Câu trước</button>
+              <button class="btn-primary" onclick="moveReview(1)">${reviewIndex === reviewCards.length - 1 ? 'Hoàn thành Review ✓' : 'Câu tiếp theo →'}</button>
+            </div>
+          </div>
+        </div>
+      `;
+      refreshIcons();
+    }
+
+    function moveReview(delta) {
+      if (reviewIndex + delta >= reviewCards.length) {
+        showToast('Tuyệt vời! Bạn đã hoàn thành toàn bộ vòng Review sâu!');
+        reviewIndex = 0;
+        renderReviewCard();
+        return;
+      }
+      reviewIndex = Math.max(0, reviewIndex + delta);
+      renderReviewCard();
+    }
+
+    // ==================== READ BAND TRACKER ====================
+    function renderReadTracker() {
+      const yearSel = document.getElementById('readYearFilter');
+      const years = [...new Set(state.readings.map(r => (r.date || '').slice(0, 4)).filter(Boolean))].sort().reverse();
+      const currentVal = yearSel.value || 'all';
+      yearSel.innerHTML = '<option value="all">Tất cả các năm</option>' + years.map(y => `<option value="${y}">${y}</option>`).join('');
+      if (years.includes(currentVal)) yearSel.value = currentVal;
+
+      const filtered = currentVal === 'all' ? state.readings : state.readings.filter(r => (r.date || '').startsWith(currentVal));
+
+      document.getElementById('statReadCount').textContent = filtered.length;
+      const avg = filtered.length ? (filtered.reduce((s, r) => s + Number(r.band), 0) / filtered.length).toFixed(1) : '0.0';
+      const max = filtered.length ? Math.max(...filtered.map(r => Number(r.band))).toFixed(1) : '0.0';
+      document.getElementById('statReadAvg').textContent = avg;
+      document.getElementById('statReadMax').textContent = max;
+
+      // Group by Year-Month for Chart
+      const monthMap = {};
+      filtered.forEach(r => {
+        const ym = (r.date || '2026-01').slice(0, 7);
+        if (!monthMap[ym]) monthMap[ym] = [];
+        monthMap[ym].push(Number(r.band));
+      });
+      const sortedMonths = Object.keys(monthMap).sort();
+      const avgSeries = sortedMonths.map(m => Number((monthMap[m].reduce((a, b) => a + b, 0) / monthMap[m].length).toFixed(2)));
+
+      const accentColor = getComputedStyle(document.body).getPropertyValue('--accent').trim();
+      const textColor = getComputedStyle(document.body).getPropertyValue('--text-muted').trim();
+
+      const ctx = document.getElementById('readBandChart').getContext('2d');
+      if (readChartInstance) readChartInstance.destroy();
+      readChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: sortedMonths.length ? sortedMonths : ['Chưa có dữ liệu'],
+          datasets: [{
+            label: 'Band Reading trung bình tháng',
+            data: avgSeries.length ? avgSeries : [0],
+            borderColor: accentColor,
+            backgroundColor: accentColor + '33',
+            fill: true,
+            tension: 0.35,
+            pointRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { min: 4, max: 9, ticks: { stepSize: 0.5, color: textColor } },
+            x: { ticks: { color: textColor } }
+          },
+          plugins: { legend: { labels: { color: textColor } } }
+        }
+      });
+
+      // Archive List
+      const list = document.getElementById('readArchiveList');
+      if (filtered.length === 0) {
+        list.innerHTML = `<p class="text-xs text-center py-4" style="color: var(--text-muted);">Chưa có bài đọc nào trong năm này.</p>`;
+        return;
+      }
+      list.innerHTML = filtered.map(r => `
+        <div class="subtle-box p-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-sm">${escapeHtml(r.title)}</div>
+            <div class="text-xs" style="color: var(--text-muted);">Ngày: ${r.date} • ${r.paragraphs.length} đoạn</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold" style="background-color: var(--accent); color: var(--accent-text);">Band ${Number(r.band).toFixed(1)}</span>
+            <button class="btn-soft !text-xs" onclick="loadReadingIntoEditor('${r.id}')">Mở phân tích</button>
+            <button class="btn-ghost !text-xs text-red-500" onclick="confirmDelete('Xóa bài đọc này?', () => { state.readings = state.readings.filter(x => x.id !== '${r.id}'); saveState(); renderReadTracker(); })">Xóa</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== WRITE SECTION ====================
+    function renderWriteLibrary() {
+      const search = (document.getElementById('writeSearchInput').value || '').toLowerCase();
+      const topicFilter = document.getElementById('writeFilterTopic').value;
+      const diffFilter = document.getElementById('writeFilterDifficulty').value;
+      const statusFilter = document.getElementById('writeFilterStatus').value;
+
+      // Collect all topics
+      const topics = [...new Set(state.writings.map(w => w.topic).filter(Boolean))].sort();
+      const topicSel = document.getElementById('writeFilterTopic');
+      topicSel.innerHTML = '<option value="all">Tất cả Topic</option>' + topics.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+      if (topics.includes(topicFilter)) topicSel.value = topicFilter;
+
+      document.getElementById('topicDatalist').innerHTML = topics.map(t => `<option value="${escapeHtml(t)}"></option>`).join('');
+
+      // Topic Pills
+      const pills = document.getElementById('writeTopicPills');
+      pills.innerHTML = `<span class="text-xs font-semibold mr-1" style="color: var(--text-muted);">Topic nhanh:</span>` +
+        `<button class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${topicFilter === 'all' ? 'btn-primary !py-0.5' : 'subtle-box'}" onclick="document.getElementById('writeFilterTopic').value='all'; renderWriteLibrary();">Tất cả</button>` +
+        topics.map(t => `<button class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${topicFilter === t ? 'btn-primary !py-0.5' : 'subtle-box'}" onclick="document.getElementById('writeFilterTopic').value='${escapeHtml(t)}'; renderWriteLibrary();">${escapeHtml(t)}</button>`).join('');
+
+      const filtered = state.writings.filter(w => {
+        if (topicFilter !== 'all' && w.topic !== topicFilter) return false;
+        if (diffFilter !== 'all' && w.difficulty !== diffFilter) return false;
+        if (statusFilter !== 'all' && w.status !== statusFilter) return false;
+        if (search && !(w.prompt.toLowerCase().includes(search) || w.topic.toLowerCase().includes(search))) return false;
+        return true;
+      });
+
+      const grid = document.getElementById('writeLibraryGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="md:col-span-2 surface-card p-8 text-center text-sm" style="color: var(--text-muted);">Không tìm thấy đề Writing phù hợp bộ lọc.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(w => {
+        const diffBadge = w.difficulty === 'Easy' ? 'badge-easy' : w.difficulty === 'Medium' ? 'badge-medium' : 'badge-hard';
+        const diffLabel = w.difficulty === 'Easy' ? 'Dễ (<10p)' : w.difficulty === 'Medium' ? 'Medium (10-20p)' : 'Hard (>20p)';
+        const statusText = w.status === 'full_done' ? 'Đã Full Bài' : 'Xong Outline';
+        return `
+          <div class="surface-card p-4 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background-color: var(--accent-soft);">${w.taskType}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full subtle-box">#${escapeHtml(w.topic)}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${diffBadge}">${diffLabel}</span>
+                </div>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${w.status === 'full_done' ? 'badge-easy' : 'badge-medium'}">${statusText}</span>
+              </div>
+              <p class="text-sm font-semibold line-clamp-3">${escapeHtml(w.prompt)}</p>
+              <div class="text-xs flex flex-wrap gap-3" style="color: var(--text-muted);">
+                <span>Outline: ${formatMin(w.outlineSeconds)}</span>
+                <span>Draft: ${formatMin(w.draftSeconds)}</span>
+                <span>Final: ${formatMin(w.finalSeconds)}</span>
+                ${w.band ? `<span class="font-bold" style="color: var(--accent-strong);">Band ${w.band}</span>` : ''}
+              </div>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2 border-t" style="border-color: var(--border-soft);">
+              <button class="btn-soft !text-xs" onclick="openWritingEntry('${w.id}', 'outline')">Mở Outline</button>
+              <button class="btn-primary !text-xs" onclick="openWritingEntry('${w.id}', 'essay')">${w.status === 'full_done' ? 'Xem / Sửa Full Bài' : 'Viết Full Bài →'}</button>
+              <button class="btn-ghost !text-xs text-red-500" onclick="confirmDelete('Xóa đề Writing này?', () => { state.writings = state.writings.filter(x => x.id !== '${w.id}'); saveState(); renderWriteLibrary(); })">Xóa</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function startNewWriting() {
+      currentWriteId = null;
+      currentWriteImage = '';
+      setWriteTaskType('Task 2');
+      document.getElementById('writePromptInput').value = '';
+      document.getElementById('writeTopicInput').value = '';
+      document.getElementById('writeOutlineText').value = '';
+      document.getElementById('writeDraftEditor').innerHTML = '';
+      document.getElementById('writeFinalEditor').innerHTML = '';
+      document.getElementById('writeBandInput').value = '';
+      document.getElementById('finalHistoryWrap').classList.add('hidden');
+      clearWriteImage();
+      resetTimer('outline');
+      resetTimer('draft');
+      resetTimer('final');
+      switchWriteSubTab('outline');
+    }
+
+    function openWritingEntry(id, targetTab) {
+      const w = state.writings.find(x => x.id === id);
+      if (!w) return;
+      currentWriteId = w.id;
+      currentWriteImage = w.imageData || '';
+      setWriteTaskType(w.taskType || 'Task 2');
+      document.getElementById('writePromptInput').value = w.prompt || '';
+      document.getElementById('writeTopicInput').value = w.topic || '';
+      document.getElementById('writeOutlineText').value = w.outlineText || '';
+      document.getElementById('writeDraftEditor').innerHTML = w.draftHtml || '';
+      document.getElementById('writeFinalEditor').innerHTML = w.finalHtml || '';
+      document.getElementById('writeBandInput').value = w.band || '';
+
+      if (w.imageData) {
+        document.getElementById('writeImagePreview').src = w.imageData;
+        document.getElementById('writeImagePreviewWrap').classList.remove('hidden');
+      } else {
+        clearWriteImage();
+      }
+
+      stopAllTimers();
+      timers.outline.seconds = w.outlineSeconds || 0;
+      document.getElementById('outlineTimerDisplay').textContent = formatMMSS(timers.outline.seconds);
+      document.getElementById('outlineTimeWindow').textContent = w.outlineWindow || 'Đã lưu';
+      updateOutlineDifficultyUI();
+
+      timers.draft.seconds = w.draftSeconds || 0;
+      document.getElementById('draftTimerDisplay').textContent = formatMMSS(timers.draft.seconds);
+
+      timers.final.seconds = w.finalSeconds || 0;
+      document.getElementById('finalTimerDisplay').textContent = formatMMSS(timers.final.seconds);
+
+      updateWordCount('writeDraftEditor', 'draftWordCount');
+      updateWordCount('writeFinalEditor', 'finalWordCount');
+      renderFinalHistory(w.finalHistory || []);
+
+      if (targetTab === 'essay') {
+        populateEssayBanner();
+      }
+      switchWriteSubTab(targetTab);
+    }
+
+    let currentTaskType = 'Task 2';
+    function setWriteTaskType(type) {
+      currentTaskType = type;
+      document.getElementById('btnTask1').className = type === 'Task 1' ? 'btn-primary justify-center' : 'btn-soft justify-center';
+      document.getElementById('btnTask2').className = type === 'Task 2' ? 'btn-primary justify-center' : 'btn-soft justify-center';
+    }
+
+    function handleWriteImageUpload(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        currentWriteImage = e.target.result;
+        document.getElementById('writeImagePreview').src = currentWriteImage;
+        document.getElementById('writeImagePreviewWrap').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearWriteImage() {
+      currentWriteImage = '';
+      document.getElementById('writeImageUpload').value = '';
+      document.getElementById('writeImagePreview').src = '';
+      document.getElementById('writeImagePreviewWrap').classList.add('hidden');
+    }
+
+    // Timers & Auto Difficulty
+    function stopAllTimers() {
+      ['outline', 'draft', 'final'].forEach(k => {
+        if (timers[k].running) toggleTimer(k);
+      });
+    }
+
+    function toggleTimer(kind) {
+      const t = timers[kind];
+      const btnId = kind === 'outline' ? 'outlineTimerToggleBtn' : kind === 'draft' ? 'draftTimerToggleBtn' : 'finalTimerToggleBtn';
+      const dispId = kind === 'outline' ? 'outlineTimerDisplay' : kind === 'draft' ? 'draftTimerDisplay' : 'finalTimerDisplay';
+      const btn = document.getElementById(btnId);
+
+      if (t.running) {
+        clearInterval(t.interval);
+        t.running = false;
+        if (kind === 'outline') {
+          t.endStr = nowHHMM();
+          document.getElementById('outlineTimeWindow').textContent = `${t.startStr} → ${t.endStr}`;
+        }
+        btn.innerHTML = `<i data-lucide="play" class="w-3.5 h-3.5"></i> Tiếp tục`;
+      } else {
+        t.running = true;
+        if (kind === 'outline' && !t.startStr) {
+          t.startStr = nowHHMM();
+        }
+        if (kind === 'outline') {
+          document.getElementById('outlineTimeWindow').textContent = `Bắt đầu lúc ${t.startStr}...`;
+        }
+        t.interval = setInterval(() => {
+          t.seconds++;
+          document.getElementById(dispId).textContent = formatMMSS(t.seconds);
+          if (kind === 'outline') updateOutlineDifficultyUI();
+        }, 1000);
+        btn.innerHTML = `<i data-lucide="pause" class="w-3.5 h-3.5"></i> Tạm dừng`;
+      }
+      refreshIcons();
+    }
+
+    function resetTimer(kind) {
+      const t = timers[kind];
+      clearInterval(t.interval);
+      t.running = false;
+      t.seconds = 0;
+      if (kind === 'outline') {
+        t.startStr = '';
+        t.endStr = '';
+        document.getElementById('outlineTimeWindow').textContent = 'Chưa bắt đầu';
+        document.getElementById('outlineTimerToggleBtn').innerHTML = `<i data-lucide="play" class="w-3.5 h-3.5"></i> Bắt đầu`;
+        updateOutlineDifficultyUI();
+      }
+      const dispId = kind === 'outline' ? 'outlineTimerDisplay' : kind === 'draft' ? 'draftTimerDisplay' : 'finalTimerDisplay';
+      document.getElementById(dispId).textContent = '00:00';
+      refreshIcons();
+    }
+
+    function calcDifficulty(sec) {
+      const mins = sec / 60;
+      if (mins < 10) return 'Easy';
+      if (mins <= 20) return 'Medium';
+      return 'Hard';
+    }
+
+    function updateOutlineDifficultyUI() {
+      const diff = calcDifficulty(timers.outline.seconds);
+      const badge = document.getElementById('autoDiffBadge');
+      badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full ' + (diff === 'Easy' ? 'badge-easy' : diff === 'Medium' ? 'badge-medium' : 'badge-hard');
+      badge.textContent = diff === 'Easy' ? 'Dễ (<10p)' : diff === 'Medium' ? 'Medium (10-20p)' : 'Hard (>20p)';
+    }
+
+    function upsertCurrentWriting(statusVal) {
+      const prompt = document.getElementById('writePromptInput').value.trim();
+      const topic = document.getElementById('writeTopicInput').value.trim() || 'General';
+      if (!prompt) {
+        showToast('Hãy nhập Tên đề bài trước nhé!');
+        return null;
+      }
+      stopAllTimers();
+      const existing = state.writings.find(w => w.id === currentWriteId);
+      const diff = calcDifficulty(timers.outline.seconds);
+      const item = {
+        id: currentWriteId || ('w_' + Date.now()),
+        taskType: currentTaskType,
+        topic,
+        prompt,
+        imageData: currentWriteImage,
+        outlineText: document.getElementById('writeOutlineText').value,
+        outlineSeconds: timers.outline.seconds,
+        outlineWindow: document.getElementById('outlineTimeWindow').textContent,
+        difficulty: diff,
+        status: statusVal,
+        draftHtml: document.getElementById('writeDraftEditor').innerHTML,
+        draftSeconds: timers.draft.seconds,
+        finalHtml: document.getElementById('writeFinalEditor').innerHTML,
+        finalSeconds: timers.final.seconds,
+        finalHistory: existing ? (existing.finalHistory || []) : [],
+        band: document.getElementById('writeBandInput').value,
+        date: existing ? existing.date : new Date().toISOString().slice(0, 10)
+      };
+
+      const idx = state.writings.findIndex(w => w.id === item.id);
+      if (idx >= 0) state.writings[idx] = item;
+      else {
+        state.writings.unshift(item);
+        currentWriteId = item.id;
+      }
+      saveState();
+      return item;
+    }
+
+    function saveOutlineOnly() {
+      const saved = upsertCurrentWriting('outline_done');
+      if (saved) {
+        showToast('Đã lưu trạng thái: Xong Outline!');
+        switchWriteSubTab('library');
+      }
+    }
+
+    function goToFullEssayStage() {
+      const saved = upsertCurrentWriting(currentWriteId && state.writings.find(w => w.id === currentWriteId)?.status === 'full_done' ? 'full_done' : 'outline_done');
+      if (!saved) return;
+      populateEssayBanner();
+      switchWriteSubTab('essay');
+    }
+
+    function populateEssayBanner() {
+      const diff = calcDifficulty(timers.outline.seconds);
+      document.getElementById('essayTaskTag').textContent = currentTaskType;
+      document.getElementById('essayTopicTag').textContent = '#' + (document.getElementById('writeTopicInput').value.trim() || 'General');
+      const dTag = document.getElementById('essayDiffTag');
+      dTag.textContent = diff === 'Easy' ? 'Dễ' : diff;
+      dTag.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full ' + (diff === 'Easy' ? 'badge-easy' : diff === 'Medium' ? 'badge-medium' : 'badge-hard');
+      document.getElementById('essayPromptBanner').textContent = document.getElementById('writePromptInput').value.trim();
+      document.getElementById('essayOutlineRef').textContent = document.getElementById('writeOutlineText').value || '(Chưa có outline)';
+
+      if (currentWriteImage) {
+        document.getElementById('essayImageRef').src = currentWriteImage;
+        document.getElementById('essayImageRefWrap').classList.remove('hidden');
+      } else {
+        document.getElementById('essayImageRefWrap').classList.add('hidden');
+      }
+    }
+
+    function copyDraftToFinal() {
+      const draftHtml = document.getElementById('writeDraftEditor').innerHTML;
+      document.getElementById('writeFinalEditor').innerHTML = draftHtml;
+      updateWordCount('writeFinalEditor', 'finalWordCount');
+      showToast('Đã sao chép Draft sang Final để bạn nâng cấp!');
+    }
+
+    function rewriteFinalVersion() {
+      const currentFinal = document.getElementById('writeFinalEditor').innerHTML.trim();
+      if (!currentFinal) {
+        showToast('Bản Final hiện đang trống!');
+        return;
+      }
+      const w = state.writings.find(x => x.id === currentWriteId);
+      const historyItem = { time: new Date().toLocaleString('vi-VN'), html: currentFinal };
+      if (w) {
+        w.finalHistory = w.finalHistory || [];
+        w.finalHistory.unshift(historyItem);
+        saveState();
+        renderFinalHistory(w.finalHistory);
+      }
+      document.getElementById('writeFinalEditor').innerHTML = '';
+      updateWordCount('writeFinalEditor', 'finalWordCount');
+      resetTimer('final');
+      showToast('Đã lưu bản Final cũ vào lịch sử. Bạn có thể viết lại bản Final mới!');
+    }
+
+    function renderFinalHistory(list) {
+      const wrap = document.getElementById('finalHistoryWrap');
+      const container = document.getElementById('finalHistoryList');
+      if (!list || list.length === 0) {
+        wrap.classList.add('hidden');
+        return;
+      }
+      wrap.classList.remove('hidden');
+      container.innerHTML = list.map((h, i) => `
+        <div class="subtle-box p-2 text-xs flex items-center justify-between gap-2">
+          <span class="truncate"><b>Bản ${list.length - i}</b> (${h.time}): ${escapeHtml(stripHtml(h.html)).slice(0, 60)}...</span>
+          <button class="btn-ghost !text-xs shrink-0" onclick="restoreFinalVersion(${i})">Khôi phục</button>
+        </div>
+      `).join('');
+    }
+
+    function restoreFinalVersion(idx) {
+      const w = state.writings.find(x => x.id === currentWriteId);
+      if (w && w.finalHistory && w.finalHistory[idx]) {
+        document.getElementById('writeFinalEditor').innerHTML = w.finalHistory[idx].html;
+        updateWordCount('writeFinalEditor', 'finalWordCount');
+        showToast('Đã khôi phục bản Final đã chọn');
+      }
+    }
+
+    function saveFullEssay() {
+      const saved = upsertCurrentWriting('full_done');
+      if (saved) {
+        showToast('Đã lưu bài viết ở trạng thái Đã Full Bài!');
+      }
+    }
+
+    function updateWordCount(editorId, counterId) {
+      const text = stripHtml(document.getElementById(editorId).innerHTML);
+      const count = text ? text.split(/\s+/).filter(Boolean).length : 0;
+      document.getElementById(counterId).textContent = `${count} từ`;
+    }
+
+    // ==================== WRITE TRACKER ====================
+    function renderWriteTracker() {
+      const total = state.writings.length;
+      const fullList = state.writings.filter(w => w.status === 'full_done');
+      const bandList = state.writings.filter(w => w.band && !isNaN(parseFloat(w.band)));
+
+      document.getElementById('statWriteRatio').textContent = `${fullList.length} / ${total}`;
+      document.getElementById('statWriteAvgBand').textContent = bandList.length
+        ? (bandList.reduce((s, w) => s + parseFloat(w.band), 0) / bandList.length).toFixed(1)
+        : '0.0';
+
+      const avgOut = total ? Math.round(state.writings.reduce((s, w) => s + (w.outlineSeconds || 0), 0) / total / 60) : 0;
+      const avgFull = fullList.length
+        ? Math.round(fullList.reduce((s, w) => s + (w.draftSeconds || 0) + (w.finalSeconds || 0), 0) / fullList.length / 60)
+        : 0;
+      document.getElementById('statWriteAvgOutline').textContent = `${avgOut}p`;
+      document.getElementById('statWriteAvgFull').textContent = `${avgFull}p`;
+
+      const accent = getComputedStyle(document.body).getPropertyValue('--accent').trim();
+      const textColor = getComputedStyle(document.body).getPropertyValue('--text-muted').trim();
+
+      // Band Chart
+      const ctxB = document.getElementById('writeBandChart').getContext('2d');
+      if (writeBandChartInstance) writeBandChartInstance.destroy();
+      const bLabels = bandList.map(w => w.topic + ' (' + w.date.slice(5) + ')').reverse();
+      const bVals = bandList.map(w => parseFloat(w.band)).reverse();
+
+      writeBandChartInstance = new Chart(ctxB, {
+        type: 'line',
+        data: {
+          labels: bLabels.length ? bLabels : ['Chưa có điểm'],
+          datasets: [{
+            label: 'Band Writing',
+            data: bVals.length ? bVals : [0],
+            borderColor: accent,
+            backgroundColor: accent + '33',
+            fill: true,
+            tension: 0.3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { min: 4, max: 9, ticks: { stepSize: 0.5, color: textColor } }, x: { ticks: { color: textColor } } },
+          plugins: { legend: { labels: { color: textColor } } }
+        }
+      });
+
+      // Time Chart
+      const ctxT = document.getElementById('writeTimeChart').getContext('2d');
+      if (writeTimeChartInstance) writeTimeChartInstance.destroy();
+      const recent = state.writings.slice(0, 6).reverse();
+      writeTimeChartInstance = new Chart(ctxT, {
+        type: 'bar',
+        data: {
+          labels: recent.length ? recent.map(w => w.topic) : ['Chưa có bài'],
+          datasets: [
+            { label: 'Outline (p)', data: recent.map(w => Math.round((w.outlineSeconds || 0) / 60)), backgroundColor: accent + 'cc' },
+            { label: 'Draft (p)', data: recent.map(w => Math.round((w.draftSeconds || 0) / 60)), backgroundColor: '#93c5fdcc' },
+            { label: 'Final (p)', data: recent.map(w => Math.round((w.finalSeconds || 0) / 60)), backgroundColor: '#86efaccc' }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, ticks: { color: textColor } }, x: { ticks: { color: textColor } } },
+          plugins: { legend: { labels: { color: textColor } } }
+        }
+      });
+    }
+
+    // ==================== LIS & SPEAK SECTION ====================
+    function addLSVocab() {
+      const word = document.getElementById('lsWordInput').value.trim();
+      const meaning = document.getElementById('lsMeaningInput').value.trim();
+      if (!word || !meaning) {
+        showToast('Hãy nhập Từ/Cụm từ và Nghĩa tiếng Việt nhé!');
+        return;
+      }
+      state.lsVocab.unshift({
+        id: 'v_' + Date.now(),
+        word,
+        ipa: document.getElementById('lsIpaInput').value.trim(),
+        meaning,
+        example: document.getElementById('lsExampleInput').value.trim(),
+        skill: document.getElementById('lsSkillInput').value,
+        topic: document.getElementById('lsTopicInput').value.trim() || 'Chung',
+        mastery: 'Mới'
+      });
+      saveState();
+      ['lsWordInput', 'lsIpaInput', 'lsMeaningInput', 'lsExampleInput', 'lsTopicInput'].forEach(id => document.getElementById(id).value = '');
+      renderLSVocab();
+      showToast('Đã lưu từ mới vào kho Lis & Speak!');
+    }
+
+    function renderLSVocab() {
+      const q = (document.getElementById('lsSearchInput').value || '').toLowerCase();
+      const skill = document.getElementById('lsFilterSkill').value;
+      const mastery = document.getElementById('lsFilterMastery').value;
+
+      const filtered = state.lsVocab.filter(v => {
+        if (skill !== 'all' && v.skill !== skill) return false;
+        if (mastery !== 'all' && v.mastery !== mastery) return false;
+        if (q && !(v.word.toLowerCase().includes(q) || v.meaning.toLowerCase().includes(q) || v.topic.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      const list = document.getElementById('lsVocabList');
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="surface-card p-6 text-center text-sm" style="color: var(--text-muted);">Chưa có từ vựng nào khớp bộ lọc.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(v => `
+        <div class="surface-card p-3.5 flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1 flex-1 min-w-[200px]">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-base font-bold">${escapeHtml(v.word)}</span>
+              <button class="btn-ghost !p-1" onclick="speakText('${escapeAttr(v.word)}')" title="Nghe phát âm">
+                <i data-lucide="volume-2" class="w-4 h-4" style="color: var(--accent-strong);"></i>
+              </button>
+              ${v.ipa ? `<span class="text-xs" style="color: var(--text-muted);">${escapeHtml(v.ipa)}</span>` : ''}
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background-color: var(--accent-soft);">${escapeHtml(v.skill)}</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full subtle-box">#${escapeHtml(v.topic)}</span>
+            </div>
+            <p class="text-sm font-medium">${escapeHtml(v.meaning)}</p>
+            ${v.example ? `<p class="text-xs italic" style="color: var(--text-muted);">"${escapeHtml(v.example)}"</p>` : ''}
+          </div>
+          <div class="flex items-center gap-1.5">
+            <select class="input-field !py-1 !px-2 !text-xs" onchange="updateLSVocabMastery('${v.id}', this.value)">
+              <option value="Mới" ${v.mastery === 'Mới' ? 'selected' : ''}>Mới</option>
+              <option value="Đang ôn" ${v.mastery === 'Đang ôn' ? 'selected' : ''}>Đang ôn</option>
+              <option value="Đã thuộc" ${v.mastery === 'Đã thuộc' ? 'selected' : ''}>Đã thuộc</option>
+            </select>
+            <button class="btn-ghost !text-xs text-red-500" onclick="confirmDelete('Xóa từ vựng này?', () => { state.lsVocab = state.lsVocab.filter(x => x.id !== '${v.id}'); saveState(); renderLSVocab(); })">Xóa</button>
+          </div>
+        </div>
+      `).join('');
+      refreshIcons();
+    }
+
+    function updateLSVocabMastery(id, val) {
+      const item = state.lsVocab.find(v => v.id === id);
+      if (item) {
+        item.mastery = val;
+        saveState();
+      }
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Trình duyệt không hỗ trợ đọc phát âm tự động.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-GB';
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // Logs
+    function addLSLog() {
+      const title = document.getElementById('logTitleInput').value.trim();
+      if (!title) {
+        showToast('Hãy nhập tên bài nghe / đề nói!');
+        return;
+      }
+      state.lsLogs.unshift({
+        id: 'l_' + Date.now(),
+        type: document.getElementById('logTypeInput').value,
+        date: document.getElementById('logDateInput').value,
+        title,
+        score: document.getElementById('logScoreInput').value.trim(),
+        notes: document.getElementById('logNotesInput').value.trim()
+      });
+      saveState();
+      ['logTitleInput', 'logScoreInput', 'logNotesInput'].forEach(id => document.getElementById(id).value = '');
+      renderLSLogs();
+      showToast('Đã lưu nhật ký Nghe & Nói!');
+    }
+
+    function renderLSLogs() {
+      const list = document.getElementById('lsLogsList');
+      if (state.lsLogs.length === 0) {
+        list.innerHTML = `<div class="surface-card p-6 text-center text-sm" style="color: var(--text-muted);">Chưa có nhật ký luyện tập nào.</div>`;
+        return;
+      }
+      list.innerHTML = state.lsLogs.map(l => `
+        <div class="surface-card p-4 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full" style="background-color: var(--accent-soft);">${l.type}</span>
+              <span class="text-xs" style="color: var(--text-muted);">${l.date}</span>
+            </div>
+            <button class="btn-ghost !text-xs text-red-500" onclick="confirmDelete('Xóa nhật ký này?', () => { state.lsLogs = state.lsLogs.filter(x => x.id !== '${l.id}'); saveState(); renderLSLogs(); })">Xóa</button>
+          </div>
+          <h4 class="font-bold text-sm">${escapeHtml(l.title)}</h4>
+          ${l.score ? `<p class="text-xs font-semibold" style="color: var(--accent-strong);">Kết quả: ${escapeHtml(l.score)}</p>` : ''}
+          ${l.notes ? `<p class="text-xs whitespace-pre-wrap pt-1" style="color: var(--text-muted);">${escapeHtml(l.notes)}</p>` : ''}
+        </div>
+      `).join('');
+    }
+
+    // Flashcards
+    function initFlashcards() {
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const pool = state.lsVocab;
+      const counter = document.getElementById('fcCounter');
+      if (pool.length === 0) {
+        counter.textContent = '0 / 0';
+        document.getElementById('fcFrontWord').textContent = 'Kho từ vựng trống';
+        document.getElementById('fcFrontIpa').textContent = 'Hãy thêm từ vựng ở tab đầu tiên';
+        document.getElementById('fcBackContent').classList.add('hidden');
+        return;
+      }
+      if (fcIndex >= pool.length) fcIndex = 0;
+      if (fcIndex < 0) fcIndex = pool.length - 1;
+      const item = pool[fcIndex];
+      counter.textContent = `${fcIndex + 1} / ${pool.length} (${item.mastery})`;
+      document.getElementById('fcFrontWord').textContent = item.word;
+      document.getElementById('fcFrontIpa').textContent = item.ipa || '';
+      document.getElementById('fcMeaning').textContent = item.meaning;
+      document.getElementById('fcExample').textContent = item.example ? `"${item.example}"` : '';
+      document.getElementById('fcBackContent').classList.toggle('hidden', !fcFlipped);
+      document.getElementById('fcHint').classList.toggle('hidden', fcFlipped);
+    }
+
+    function flipFlashcard() {
+      if (state.lsVocab.length === 0) return;
+      fcFlipped = !fcFlipped;
+      renderFlashcard();
+    }
+
+    function nextFlashcard() { fcIndex++; fcFlipped = false; renderFlashcard(); }
+    function prevFlashcard() { fcIndex--; fcFlipped = false; renderFlashcard(); }
+    function speakCurrentFlashcard() {
+      if (state.lsVocab[fcIndex]) speakText(state.lsVocab[fcIndex].word);
+    }
+    function markFlashcardMastered() {
+      if (!state.lsVocab[fcIndex]) return;
+      state.lsVocab[fcIndex].mastery = 'Đã thuộc';
+      saveState();
+      showToast('Đã đánh dấu thuộc từ này!');
+      nextFlashcard();
+    }
+
+    // ==================== SETTINGS, BACKUP, MODALS & UTILS ====================
+    function saveGeminiKey() {
+      state.prefs.geminiKey = document.getElementById('geminiKeyInput').value.trim();
+      saveState();
+      closeModal('settingsModal');
+      showToast('Đã lưu cài đặt API Key');
+    }
+
+    function exportAllData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `minh-thanh-ielts-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã tải xuống file Backup!');
+    }
+
+    function importAllData(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported && imported.readings && imported.writings) {
+            state = { ...DEFAULT_STATE, ...imported };
+            saveState();
+            applyPrefs();
+            renderWriteLibrary();
+            renderLSVocab();
+            renderLSLogs();
+            if (state.readings.length > 0) loadReadingIntoEditor(state.readings[0].id);
+            closeModal('settingsModal');
+            showToast('Khôi phục dữ liệu thành công!');
+          } else {
+            showToast('File Backup không đúng định dạng!');
+          }
+        } catch (err) {
+          showToast('Không đọc được file JSON!');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    let pendingConfirmAction = null;
+    function confirmDelete(msg, onConfirm) {
+      document.getElementById('confirmModalMsg').textContent = msg;
+      pendingConfirmAction = onConfirm;
+      document.getElementById('confirmModalOkBtn').onclick = () => {
+        if (pendingConfirmAction) pendingConfirmAction();
+        closeModal('confirmModal');
+      };
+      openModal('confirmModal');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function formatMMSS(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function formatMin(sec) {
+      return `${Math.round((sec || 0) / 60)}p`;
+    }
+
+    function nowHHMM() {
+      const d = new Date();
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/'/g, "\\'");
+    }
+  </script>
+</body>
+</html>
